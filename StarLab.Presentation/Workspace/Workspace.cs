@@ -133,7 +133,7 @@ namespace StarLab.Presentation.Workspace
         {
             foreach (var project in projects.Values)
             {
-                project.Collapse();
+                project.CollapseAll();
             }
         }
 

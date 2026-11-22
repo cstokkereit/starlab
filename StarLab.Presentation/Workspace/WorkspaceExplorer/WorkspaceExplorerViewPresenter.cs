@@ -13,7 +13,7 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
     /// <summary>
     /// Controls the behaviour of the workspace explorer tool.
     /// </summary>
-    internal class WorkspaceExplorerViewPresenter : ChildViewPresenter<IWorkspaceExplorerView, IViewController>, IWorkspaceExplorerViewPresenter, IWorkspaceExplorerController, IWorkspaceOutputPort, ISubscriber<ActiveDocumentChangedEventArgs>, ISubscriber<WorkspaceChangedEventArgs>
+    public class WorkspaceExplorerViewPresenter : ChildViewPresenter<IWorkspaceExplorerView, IViewController>, IWorkspaceExplorerViewPresenter, IWorkspaceExplorerController, IWorkspaceOutputPort, ISubscriber<ActiveDocumentChangedEventArgs>, ISubscriber<WorkspaceChangedEventArgs>
     {
         /// <summary>
         /// Provides constants that can be used to access the node image indices.

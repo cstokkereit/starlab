@@ -140,16 +140,23 @@ namespace StarLab.Presentation.Workspace.Documents
         /// <summary>
         /// Runs the child view.
         /// </summary>
-        /// <param name="args">An <see cref="INamedArguments"/> that contains information required to run the view.</param>
-        public override void Run(INamedArguments args)
+        /// <param name="args">An <see cref="IRunArguments"/> that contains information required to run the view.</param>
+        public override void Run(IRunArguments args)
         {
             ArgumentNullException.ThrowIfNull(args, nameof(args));
 
-            definitions.Clear();
+            if (args is AddDocumentArguments arguments)
+            {
+                definitions.Clear();
 
-            AddDocumentTypes(args.GetArgument<DocumentTypes>(Constants.Type));
+                AddDocumentTypes(arguments.DocumentType);
 
-            path = args.GetArgument<string>(Constants.Path);
+                path = arguments.Path;
+            }
+            else
+            {
+                throw new ArgumentException(ExceptionMessages.UnexpectedArgumentType(typeof(AddDocumentArguments), args.GetType()), nameof(args));
+            }
         }
 
         /// <summary>

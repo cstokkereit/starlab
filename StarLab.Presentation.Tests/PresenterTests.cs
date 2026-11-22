@@ -3,8 +3,6 @@ using Castle.MicroKernel.Registration;
 using Castle.MicroKernel.Resolvers.SpecializedResolvers;
 using Castle.Windsor;
 using Microsoft.Extensions.Logging;
-using ScottPlot.Statistics;
-using SkiaSharp;
 using StarLab.Application;
 using StarLab.Application.Data;
 using StarLab.Application.Data.Import;
@@ -19,6 +17,7 @@ using StarLab.Presentation.Options;
 using StarLab.Presentation.Workspace;
 using StarLab.Presentation.Workspace.Documents;
 using StarLab.Presentation.Workspace.Documents.Charts;
+using StarLab.Presentation.Workspace.WorkspaceExplorer;
 using StarLab.Serialisation;
 using StarLab.UI.Workspace;
 using Stratosoft.Commands;
@@ -38,6 +37,18 @@ namespace StarLab.Presentation
         protected IEventAggregator events; // The mocked event aggregator.
 
         protected IUserSettings settings; // The mocked user settings.
+
+        [OneTimeSetUp]
+        public void OneTimeSetup()
+        {
+            Directory.CreateDirectory(Path.Combine(AppContext.BaseDirectory, "Temp"));
+        }
+
+        [OneTimeTearDown]
+        public void OneTimeTearDown()
+        {
+            Directory.Delete(Path.Combine(AppContext.BaseDirectory, "Temp"), true);
+        }
 
         /// <summary>
         /// Registers the dependencies with the IoC container and initialises the class level variables before each test.
@@ -300,6 +311,47 @@ namespace StarLab.Presentation
         }
 
         /// <summary>
+        /// A factory method that creates a new instance of the <see cref="WorkspaceExplorerViewPresenter"/> class.
+        /// </summary>
+        /// <param name="view">The managed view.</param>
+        /// <param name="workspace">The workspace being modified.</param>
+        /// <param name="port">The use case output port.</param>
+        /// <returns>Returns the newly created <see cref="WorkspaceExplorerViewPresenter"/>.</returns>
+        protected WorkspaceExplorerViewPresenter CreatePresenter(IWorkspaceExplorerView view, IWorkspace workspace, IWorkspaceOutputPort port)
+        {
+            var presenter = new WorkspaceExplorerViewPresenter(view, container.Resolve<ISessionContext>(), container.Resolve<ICommandManager>(), container.Resolve<IServiceRegistry>(), container.Resolve<IEventAggregator>());
+
+            controller.GetOutputPort<IWorkspaceOutputPort>().Returns(port);
+
+            presenter.Initialise(controller);
+
+            presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+
+            ClearReceivedCalls(view);
+
+            return presenter;
+        }
+
+        /// <summary>
+        /// A factory method that creates a new instance of the <see cref="WorkspaceExplorerViewPresenter"/> class.
+        /// </summary>
+        /// <param name="view">The managed view.</param>
+        /// <param name="workspace">The workspace being modified.</param>
+        /// <returns>Returns the newly created <see cref="WorkspaceExplorerViewPresenter"/>.</returns>
+        protected WorkspaceExplorerViewPresenter CreatePresenter(IWorkspaceExplorerView view, IWorkspace workspace)
+        {
+            var presenter = new WorkspaceExplorerViewPresenter(view, container.Resolve<ISessionContext>(), container.Resolve<ICommandManager>(), container.Resolve<IServiceRegistry>(), container.Resolve<IEventAggregator>());
+
+            presenter.Initialise(controller);
+
+            presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+
+            ClearReceivedCalls(view);
+
+            return presenter;
+        }
+
+        /// <summary>
         /// A factory method that creates a mock of the <see cref="IDocumentView"/> interface.
         /// </summary>
         /// <param name="id">The ID of the document that the view represents.</param>
@@ -341,13 +393,33 @@ namespace StarLab.Presentation
         }
 
         /// <summary>
-        /// Gets the path to the specified test resource file.
+        /// Copies the specified resource file to a temporary folder and returns the path to the temporary file. This is done to prevent tests that modify the content of the file from affecting other tests.
         /// </summary>
-        /// <param name="filename">The name of the file.</param>
-        /// <returns>The path to the file.</returns>
+        /// <param name="filename">The name of the resource file.</param>
+        /// <returns>The path to the temporary resource file.</returns>
         protected string GetPath(string filename)
         {
-            return Path.Combine(AppContext.BaseDirectory, "Resources", filename);
+            var temp = Path.Combine(GetTempPath(), filename);
+
+            var file = Path.Combine(AppContext.BaseDirectory, "Resources", filename);
+
+            if (File.Exists(temp))
+            {
+                File.Delete(temp);
+            }
+
+            File.Copy(file, temp);
+
+            return temp;
+        }
+
+        /// <summary>
+        /// Gets the path to the temporary resource folder.
+        /// </summary>
+        /// <returns>The path to the temporary resource folder.</returns>
+        protected string GetTempPath()
+        {
+            return Path.Combine(AppContext.BaseDirectory, "Temp");
         }
 
         /// <summary>

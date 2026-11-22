@@ -32,7 +32,7 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         {
             base.SetUp();
 
-            workspace = new Workspace(container.Resolve<ISerialisationService>().DeserialiseWorkspace(GetPath("Workspace-2.slw")));
+            workspace = new Workspace(container.Resolve<ISerialisationService>().DeserialiseWorkspace(GetPath("Workspace-1.slw")));
 
             documentID = new DocumentID("FB97BA9C-7B51-43F9-9025-ED54A90DB990");
 

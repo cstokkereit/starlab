@@ -400,7 +400,9 @@ namespace StarLab.Presentation
 
             controller.GetOutputPort<IApplicationOutputPort>().Returns(port);
 
-            settings.Workspace.Returns(GetPath("Default.slw"));
+            var filename = GetPath("Default.slw");
+
+            settings.Workspace.Returns(filename);
 
             var presenter = new ApplicationViewPresenter(view, container.Resolve<ISessionContext>(), container.Resolve<ICommandManager>(), container.Resolve<IServiceRegistry>(), events);
 
@@ -418,7 +420,7 @@ namespace StarLab.Presentation
 
             view.Received().AddToolbarButton(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<Image>(), Arg.Any<ICommand>());
 
-            port.Received(1).SetWorkspace(Arg.Is<WorkspaceDTO>(w => w.FileName == Path.Combine(AppContext.BaseDirectory, "Resources", "Default.slw")));
+            port.Received(1).SetWorkspace(Arg.Is<WorkspaceDTO>(w => w.FileName == filename));
         }
 
         /// <summary>
