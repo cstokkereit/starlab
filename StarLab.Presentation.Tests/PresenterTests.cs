@@ -202,6 +202,7 @@ namespace StarLab.Presentation
         /// <summary>
         /// A factory method that creates a new instance of the <see cref="ChartSettingsViewPresenter"/> class.
         /// </summary>
+        /// <typeparam name="TOutputPort">TODO</typeparam>
         /// <param name="view">The managed view.</param>
         /// <param name="document">The document being configured.</param>
         /// <param name="port">The use case output port.</param>
@@ -311,17 +312,38 @@ namespace StarLab.Presentation
         }
 
         /// <summary>
+        /// A factory method that creates a new instance of the <see cref="WorkspaceExplorerViewPresenter"/> class. 
+        /// </summary>
+        /// <param name="view">The managed view.</param>
+        /// <param name="workspace">The workspace being modified.</param>
+        /// <param name="commands">The command manager.</param>
+        /// <returns>Returns the newly created <see cref="WorkspaceExplorerViewPresenter"/>.</returns>
+        protected WorkspaceExplorerViewPresenter CreatePresenter(IWorkspaceExplorerView view, IWorkspace workspace, ICommandManager commands)
+        {
+            var presenter = new WorkspaceExplorerViewPresenter(view, container.Resolve<ISessionContext>(), commands, container.Resolve<IServiceRegistry>(), container.Resolve<IEventAggregator>());
+
+            presenter.Initialise(controller);
+
+            presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+
+            ClearReceivedCalls(view);
+
+            return presenter;
+        }
+
+        /// <summary>
         /// A factory method that creates a new instance of the <see cref="WorkspaceExplorerViewPresenter"/> class.
         /// </summary>
+        /// <typeparam name="TOutputPort">TODO</typeparam>
         /// <param name="view">The managed view.</param>
         /// <param name="workspace">The workspace being modified.</param>
         /// <param name="port">The use case output port.</param>
         /// <returns>Returns the newly created <see cref="WorkspaceExplorerViewPresenter"/>.</returns>
-        protected WorkspaceExplorerViewPresenter CreatePresenter(IWorkspaceExplorerView view, IWorkspace workspace, IWorkspaceOutputPort port)
+        protected WorkspaceExplorerViewPresenter CreatePresenter<TOutputPort>(IWorkspaceExplorerView view, IWorkspace workspace, TOutputPort port)
         {
             var presenter = new WorkspaceExplorerViewPresenter(view, container.Resolve<ISessionContext>(), container.Resolve<ICommandManager>(), container.Resolve<IServiceRegistry>(), container.Resolve<IEventAggregator>());
 
-            controller.GetOutputPort<IWorkspaceOutputPort>().Returns(port);
+            controller.GetOutputPort<TOutputPort>().Returns(port);
 
             presenter.Initialise(controller);
 

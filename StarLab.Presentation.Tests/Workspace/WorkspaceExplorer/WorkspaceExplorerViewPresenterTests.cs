@@ -98,19 +98,17 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             Assert.Throws<ArgumentNullException>(() => new WorkspaceExplorerViewPresenter(null, container.Resolve<ISessionContext>(), container.Resolve<ICommandManager>(), container.Resolve<IServiceRegistry>(), events));
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.AddProject()"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //[Ignore("Not implemented")]
-        //public void TestAddProject()
-        //{
-        //    var presenter = CreatePresenter(true);
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.AddProject()"/> method works correctly.
+        /// </summary>
+        [Test]
+        [Ignore("Not implemented")]
+        public void TestAddProject()
+        {
+            //var presenter = CreatePresenter(view, workspace);
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
-
-        //    presenter.AddProject();
-        //}
+            //presenter.AddProject();
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.Collapse(string)"/> method works correctly for a folder.
@@ -447,82 +445,62 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             Assert.Throws<ArgumentException>(() => presenter.Cut(string.Empty));
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteDocument(string)"/> method deletes the specified document when confirmation of the deletion is not provided.
-        ///// </summary>
-        //[Test]
-        //public void TestDeleteDocumentThatDoesNotExist()
-        //{
-        //    var document = "EBD0CED6-A2D0-4A77-A65D-69EB1A0585A8";
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteDocument(string)"/> method deletes the specified document when confirmation of the deletion is not provided.
+        /// </summary>
+        [Test]
+        public void TestDeleteDocumentThatDoesNotExist()
+        {
+            var id = "EBD0CED6-A2D0-4A77-A65D-69EB1A0585A8";
 
-        //    var id = new DocumentID(document);
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    var useCase = Substitute.For<IUseCase<DeleteDocumentUseCaseArgs>>();
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    workspace.HasDocument(id).Returns(false);
+            presenter.DeleteDocument(id);
 
-        //    controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.Cancel);
+            controller.DidNotReceive().ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel);
 
-        //    factory.CreateDeleteDocumentUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
-        //    var presenter = CreatePresenter(true);
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteDocument(string)"/> method deletes the specified document when confirmation of the deletion is provided.
+        /// </summary>
+        [Test]
+        public void TestDeleteDocumentWithConfirmation()
+        {
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
 
-        //    presenter.DeleteDocument(document);
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    workspace.DidNotReceive().GetDocument(id);
-        //    controller.DidNotReceive().ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel);
-        //    useCase.DidNotReceive().Execute(Arg.Is<DeleteDocumentUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.DocumentID == document));
-        //}
+            var presenter = CreatePresenter(view, workspace, port);
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteDocument(string)"/> method deletes the specified document when confirmation of the deletion is provided.
-        ///// </summary>
-        //[Test]
-        //public void TestDeleteDocumentWithConfirmation()
-        //{
-        //    var document = "EBD0CED6-A2D0-4A77-A65D-69EB1A0585A8";
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.OK);
 
-        //    var id = new DocumentID(document);
+            presenter.DeleteDocument(id);
 
-        //    var useCase = Substitute.For<IUseCase<DeleteDocumentUseCaseArgs>>();
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Count == 2 && !dto.Projects[0].Documents.Exists(document => document.ID == id)));
+        }
 
-        //    workspace.HasDocument(id).Returns(true);
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteDocument(string)"/> method does nothing when confirmation of the deletion is not provided.
+        /// </summary>
+        [Test]
+        public void TestDeleteDocumentWithoutConfirmation()
+        {
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
 
-        //    controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.OK);
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    factory.CreateDeleteDocumentUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    var presenter = CreatePresenter(true);
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.Cancel);
 
-        //    presenter.DeleteDocument(document);
+            presenter.DeleteDocument(id);
 
-        //    useCase.Received(1).Execute(Arg.Is<DeleteDocumentUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.DocumentID == document));
-        //}
-
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteDocument(string)"/> method does nothing when confirmation of the deletion is not provided.
-        ///// </summary>
-        //[Test]
-        //public void TestDeleteDocumentWithoutConfirmation()
-        //{
-        //    var document = "EBD0CED6-A2D0-4A77-A65D-69EB1A0585A8";
-
-        //    var id = new DocumentID(document);
-
-        //    var useCase = Substitute.For<IUseCase<DeleteDocumentUseCaseArgs>>();
-
-        //    workspace.HasDocument(id).Returns(true);
-
-        //    controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.Cancel);
-
-        //    factory.CreateDeleteDocumentUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
-
-        //    var presenter = CreatePresenter(true);
-
-        //    presenter.DeleteDocument(document);
-
-        //    useCase.DidNotReceive().Execute(Arg.Is<DeleteDocumentUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.DocumentID == document));
-        //}
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteFolder(string)"/> method deletes the specified empty folder without requiring confirmation.
@@ -611,76 +589,62 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             Assert.Throws<ArgumentException>(() => presenter.DeleteFolder(string.Empty));
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteProject(string)"/> method does nothing when the specified project does not exist.
-        ///// </summary>
-        //[Test]
-        //public void TestDeleteProjectThatDoesNotExist()
-        //{
-        //    var project = "Workspace/Project-1/Documents";
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteProject(string)"/> method does nothing when the specified project does not exist.
+        /// </summary>
+        [Test]
+        public void TestDeleteProjectThatDoesNotExist()
+        {
+            var project = "Workspace/Hipparcos Catalog";
 
-        //    var useCase = Substitute.For<IUseCase<DeleteFolderUseCaseArgs>>();
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    workspace.HasProject(project).Returns(false);
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    factory.CreateDeleteFolderUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            presenter.DeleteProject(project);
 
-        //    var presenter = CreatePresenter(true);
+            controller.DidNotReceive().ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel);
 
-        //    presenter.DeleteProject(project);
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
-        //    workspace.DidNotReceive().GetFolder(project);
-        //    controller.DidNotReceive().ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel);
-        //    useCase.DidNotReceive().Execute(Arg.Is<DeleteFolderUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.Path == project));
-        //}
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteProject(string)"/> method deletes the specified project when confirmation of the deletion is provided.
+        /// </summary>
+        [Test]
+        public void TestDeleteProjectWithConfirmation()
+        {
+            var project = "Workspace/Henry Draper Catalog";
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteProject(string)"/> method deletes the specified project when confirmation of the deletion is provided.
-        ///// </summary>
-        //[Test]
-        //public void TestDeleteProjectWithConfirmation()
-        //{
-        //    var project = "Workspace/Project-1/Documents";
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    var useCase = Substitute.For<IUseCase<DeleteFolderUseCaseArgs>>();
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    workspace.HasProject(project).Returns(true);
-        //    workspace.IsEmpty(project).Returns(false);
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.OK);
 
-        //    controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.OK);
+            presenter.DeleteProject(project);
 
-        //    factory.CreateDeleteFolderUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects.Count == 1 && !dto.Projects.Exists(project => project.Name == "Henry Draper Catalog")));
+        }
 
-        //    var presenter = CreatePresenter(true);
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteProject(string)"/> method does nothing when confirmation of the deletion is provided.
+        /// </summary>
+        [Test]
+        public void TestDeleteProjectWithoutConfirmation()
+        {
+            var project = "Workspace/Henry Draper Catalog";
 
-        //    presenter.DeleteProject(project);
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    useCase.Received(1).Execute(Arg.Is<DeleteFolderUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.Path == project));
-        //}
+            var presenter = CreatePresenter(view, workspace, port);
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteProject(string)"/> method does nothing when confirmation of the deletion is provided.
-        ///// </summary>
-        //[Test]
-        //public void TestDeleteProjectWithoutConfirmation()
-        //{
-        //    var project = "Workspace/Project-1/Documents";
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.Cancel);
 
-        //    var useCase = Substitute.For<IUseCase<DeleteFolderUseCaseArgs>>();
+            presenter.DeleteProject(project);
 
-        //    workspace.HasFolder(project).Returns(true);
-        //    workspace.IsEmpty(project).Returns(false);
-
-        //    controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel).Returns(InteractionResult.Cancel);
-
-        //    factory.CreateDeleteFolderUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
-
-        //    var presenter = CreatePresenter(true);
-
-        //    presenter.DeleteProject(project);
-
-        //    useCase.DidNotReceive().Execute(Arg.Is<DeleteFolderUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.Path == project));
-        //}
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.DeleteProject(string)"/> method throws an exception when the project name is an empty string.
@@ -770,77 +734,64 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             Assert.Throws<InvalidOperationException>(() => presenter.Initialise(controller));
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.OnEvent(ActiveDocumentChangedEventArgs)"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestOnActiveDocumentChangedEvent()
-        //{
-        //    var modified = new Workspace(new WorkspaceDtoBuilder(@"C:\Workspace-1")
-        //        .AddProject("Project-1")
-        //        .AddFolder("Workspace-1/Project-1/Folder-1")
-        //        .AddChart("19542B1A-36A5-494F-B6B0-CB562FA36CAC", "ChartView", "Chart-1.1", "Workspace-1/Project-1/Folder-1")
-        //        .AddChart("19542B1A-36A5-494F-B6B0-CB562FA36CAC", new ChartDtoBuilder().CreateChart())
-        //        .CreateWorkspace());
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.OnEvent(ActiveDocumentChangedEventArgs)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestOnActiveDocumentChangedEvent()
+        {
+            var commands = Substitute.For<ICommandManager>();
 
-        //    var presenter = CreatePresenter(true);
+            var presenter = CreatePresenter(view, workspace, commands);
 
-        //    commands.ClearReceivedCalls();
+            commands.ClearReceivedCalls();
 
-        //    presenter.OnEvent(new ActiveDocumentChangedEventArgs(modified));
+            presenter.OnEvent(new ActiveDocumentChangedEventArgs(workspace));
 
-        //    commands.Received(1).GetCommand("Synchronise");
-        //}
+            commands.Received(1).GetCommand("WorkspaceExplorer.Synchronise");
+        }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.OnEvent(WorkspaceChangedEventArgs)"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestOnWorkspaceChangedEvent()
-        //{
-        //    var modified = new Workspace(new WorkspaceDtoBuilder(@"C:\Workspace-1")
-        //        .AddProject("Project-1")
-        //        .AddFolder("Workspace-1/Project-1/Folder-1")
-        //        .AddChart("19542B1A-36A5-494F-B6B0-CB562FA36CAC", "ChartView", "Chart-1.1", "Workspace-1/Project-1/Folder-1")
-        //        .AddChart("19542B1A-36A5-494F-B6B0-CB562FA36CAC", new ChartDtoBuilder().CreateChart())
-        //        .CreateWorkspace());
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.OnEvent(WorkspaceChangedEventArgs)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestOnWorkspaceChangedEvent()
+        {
+            var commands = Substitute.For<ICommandManager>();
 
-        //    var presenter = CreatePresenter(true);
+            var presenter = CreatePresenter(view, workspace, commands);
 
-        //    view.ClearReceivedCalls();
+            commands.ClearReceivedCalls();
+            
+            view.ClearReceivedCalls();
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(modified));
+            presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
 
-        //    view.Received(1).Clear();
-        //    view.Received(1).AddWorkspaceNode(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<int>());
-        //    view.Received(1).AddProjectNode(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<int>());
-        //    view.Received(1).AddProjectNode(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<int>());
+            view.Received(1).Clear();
 
-        //    commands.Received(3).GetCommand("CollapseWorkspace");
-        //    commands.Received(1).GetCommand("Synchronise");
-        //}
+            view.Received(1).AddWorkspaceNode("Workspace", "Workspace 'Workspace-1'", 0);
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.OpenDocument(string)"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestOpenDocument()
-        //{
-        //    var id = new DocumentID("19542B1A-36A5-494F-B6B0-CB562FA36CAC");
+            view.Received().AddDocumentNode(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<int>());
+            view.Received().AddProjectNode(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<int>());
+            view.Received().AddFolderNode(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<int>());
 
-        //    var document = Substitute.For<IDocument>();
-        //    document.ID.Returns(id);
+            commands.Received(1).GetCommand("WorkspaceExplorer.CollapseWorkspace");
+        }
 
-        //    workspace.GetDocument(id).Returns(document);
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.OpenDocument(string)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestOpenDocument()
+        {
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
 
-        //    var presenter = CreatePresenter(true);
+            var presenter = CreatePresenter(view, workspace);
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            presenter.OpenDocument(id);
 
-        //    presenter.OpenDocument("19542B1A-36A5-494F-B6B0-CB562FA36CAC");
-
-        //    controller.Received(1).ShowDocument(Arg.Is<IDocument>(document => document.ID.ToString() == "19542B1A-36A5-494F-B6B0-CB562FA36CAC"));
-        //}
+            controller.Received(1).ShowDocument(Arg.Is<IDocument>(document => document.ID.ToString() == id));
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> method throws an exception when the target is an empty string.
@@ -895,24 +846,22 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             project.Received(1).Expand();
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameDocument(string, string)"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestRenameDocument()
-        //{
-        //    var useCase = Substitute.For<IUseCase<RenameDocumentUseCaseArgs>>();
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameDocument(string, string)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestRenameDocument()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    factory.CreateRenameDocumentUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    var presenter = CreatePresenter(true);
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            Assert.True(presenter.RenameDocument(id, "HR-1"));
 
-        //    Assert.True(presenter.RenameDocument("19542B1A-36A5-494F-B6B0-CB562FA36CAC", "Document-2"));
-
-        //    useCase.Received(1).Execute(Arg.Is<RenameDocumentUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.DocumentID == "19542B1A-36A5-494F-B6B0-CB562FA36CAC" && args.Name == "Document-2"));
-        //}
+            port.Received(1).UpdateDocument(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.ID == id && document.Name == "HR-1")), id);
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameDocument(string, string)"/> method throws an exception when the key is an empty string.
@@ -925,66 +874,56 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             Assert.Throws<ArgumentException>(() => presenter.RenameDocument(string.Empty, "HR-Diagramn (1)"));
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameDocument(string, string)"/> method returns false when the name is invalid.
-        ///// </summary>
-        //[Test]
-        //public void TestRenameDocumentWhenNameIsInvalid()
-        //{
-        //    var useCase = Substitute.For<IUseCase<RenameDocumentUseCaseArgs>>();
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameDocument(string, string)"/> method returns false when the name is invalid.
+        /// </summary>
+        [Test]
+        public void TestRenameDocumentWhenNameIsInvalid()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    useCase.When(x => x.Execute(Arg.Any<RenameDocumentUseCaseArgs>())).Do(x => throw new InvalidNameException(string.Empty));
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    factory.CreateRenameDocumentUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            Assert.False(presenter.RenameDocument("FB97BA9C-7B51-43F9-9025-ED54A90DB990", string.Empty));
 
-        //    var presenter = CreatePresenter(true);
+            controller.Received(1).ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.OK);
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
-        //    Assert.False(presenter.RenameDocument("19542B1A-36A5-494F-B6B0-CB562FA36CAC", string.Empty));
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameDocument(string, string)"/> method returns false when a document with the same name already exists.
+        /// </summary>
+        [Test]
+        public void TestRenameDocumentWhenDocumentAlreadyExists()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    useCase.Received(1).Execute(Arg.Is<RenameDocumentUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.DocumentID == "19542B1A-36A5-494F-B6B0-CB562FA36CAC" && args.Name == string.Empty));
-        //}
+            var presenter = CreatePresenter(view, workspace, port);
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameDocument(string, string)"/> method returns false when a document with the same name already exists.
-        ///// </summary>
-        //[Test]
-        //public void TestRenameDocumentWhenDocumentAlreadyExists()
-        //{
-        //    var useCase = Substitute.For<IUseCase<RenameDocumentUseCaseArgs>>();
+            Assert.False(presenter.RenameDocument("FB97BA9C-7B51-43F9-9025-ED54A90DB990", "HR-Diagram 2"));
 
-        //    useCase.When(x => x.Execute(Arg.Any<RenameDocumentUseCaseArgs>())).Do(x => throw new DocumentExistsException(new DocumentID("19542B1A-36A5-494F-B6B0-CB562FA36CAC"), "Document-1", "Workspace/Project-1/Documents"));
+            controller.Received(1).ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.OK);
 
-        //    factory.CreateRenameDocumentUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
-        //    var presenter = CreatePresenter(true);
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameFolder(string, string)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestRenameFolder()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    Assert.False(presenter.RenameDocument("19542B1A-36A5-494F-B6B0-CB562FA36CAC", "Document-1"));
+            var path = "Workspace/Henry Draper Catalog/Charts";
 
-        //    useCase.Received(1).Execute(Arg.Is<RenameDocumentUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.DocumentID == "19542B1A-36A5-494F-B6B0-CB562FA36CAC" && args.Name == "Document-1"));
-        //}
+            Assert.True(presenter.RenameFolder(path, "Graphs"));
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameFolder(string, string)"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestRenameFolder()
-        //{
-        //    var useCase = Substitute.For<IUseCase<RenameFolderUseCaseArgs>>();
-
-        //    factory.CreateRenameFolderUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
-
-        //    var presenter = CreatePresenter(true);
-
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
-
-        //    Assert.True(presenter.RenameFolder("Workspace-1/Project-1/Folder-1", "Folder-2"));
-
-        //    useCase.Received(1).Execute(Arg.Is<RenameFolderUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.Path == "Workspace-1/Project-1/Folder-1" && args.Name == "Folder-2"));
-        //}
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Graphs")));
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameFolder(string, string)"/> method throws an exception when the key is an empty string.
@@ -997,47 +936,39 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             Assert.Throws<ArgumentException>(() => presenter.RenameFolder(string.Empty, "Plots"));
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameFolder(string, string)"/> method returns false when a folder with the same name already exists.
-        ///// </summary>
-        //[Test]
-        //public void TestRenameFolderWhenFolderAlreadyExists()
-        //{
-        //    var useCase = Substitute.For<IUseCase<RenameFolderUseCaseArgs>>();
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameFolder(string, string)"/> method returns false when a folder with the same name already exists.
+        /// </summary>
+        [Test]
+        public void TestRenameFolderWhenFolderAlreadyExists()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    useCase.When(x => x.Execute(Arg.Any<RenameFolderUseCaseArgs>())).Do(x => throw new FolderExistsException("Workspace/Project-1/Folder-2"));
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    factory.CreateRenameFolderUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            Assert.False(presenter.RenameFolder("Workspace/Henry Draper Catalog/Charts", "Tables"));
 
-        //    var presenter = CreatePresenter(true);
+            controller.Received(1).ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.OK);
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
-        //    Assert.False(presenter.RenameFolder("Workspace-1/Project-1/Folder-1", "Folder-2"));
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameFolder(string, string)"/> method returns false when the name is invalid.
+        /// </summary>
+        [Test]
+        public void TestRenameFolderWhenNameIsInvalid()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    useCase.Received(1).Execute(Arg.Is<RenameFolderUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.Path == "Workspace-1/Project-1/Folder-1" && args.Name == "Folder-2"));
-        //}
+            var presenter = CreatePresenter(view, workspace, port);
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameFolder(string, string)"/> method returns false when the name is invalid.
-        ///// </summary>
-        //[Test]
-        //public void TestRenameFolderWhenNameIsInvalid()
-        //{
-        //    var useCase = Substitute.For<IUseCase<RenameFolderUseCaseArgs>>();
+            Assert.False(presenter.RenameFolder("Workspace/Henry Draper Catalog/Charts", string.Empty));
 
-        //    useCase.When(x => x.Execute(Arg.Any<RenameFolderUseCaseArgs>())).Do(x => throw new InvalidNameException(string.Empty));
+            controller.Received(1).ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.OK);
 
-        //    factory.CreateRenameFolderUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
-
-        //    var presenter = CreatePresenter(true);
-
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
-
-        //    Assert.False(presenter.RenameFolder("Workspace-1/Project-1/Folder-1", string.Empty));
-
-        //    useCase.Received(1).Execute(Arg.Is<RenameFolderUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.Path == "Workspace-1/Project-1/Folder-1" && args.Name == string.Empty));
-        //}
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.Rename(string)"/> method works correctly when provided with a folder key.
@@ -1102,125 +1033,127 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             port.Received(0).UpdateWorkspace(Arg.Any<WorkspaceDTO>());
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameWorkspace(string)"/> method returns false when a workspace with the same name already exists.
-        ///// </summary>
-        //[Test]
-        //public void TestRenameWorkspaceWhenWorkspaceAlreadyExists()
-        //{
-        //    var useCase = Substitute.For<IUseCase<RenameWorkspaceUseCaseArgs>>();
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.RenameWorkspace(string)"/> method returns false when a workspace with the same name already exists.
+        /// </summary>
+        [Test]
+        public void TestRenameWorkspaceWhenWorkspaceAlreadyExists()
+        {
+            var filename = Path.Combine(GetTempPath(), "Workspace-2.slw");
 
-        //    useCase.When(x => x.Execute(Arg.Any<RenameWorkspaceUseCaseArgs>())).Do(x => throw new IOException());
+            if (!File.Exists(filename))
+            {
+                File.Copy(GetPath("Workspace-1.slw"), filename);
+            }
+            
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    factory.CreateRenameWorkspaceUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    var presenter = CreatePresenter(true);
+            Assert.False(presenter.RenameWorkspace("Workspace-2"));
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            controller.Received(1).ShowMessage(Arg.Any<string>(), Arg.Is(InteractionType.Error), Arg.Is(InteractionResponses.OK));
 
-        //    Assert.False(presenter.RenameWorkspace("Workspace-2"));
+            port.Received(0).UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+        }
 
-        //    useCase.Received(1).Execute(Arg.Is<RenameWorkspaceUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-1" && args.Name == "Workspace-2"));
-        //}
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.SetSelectedFolder(string)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestSetSelectedFolder()
+        {
+            var workspace = Substitute.For<IWorkspace>();
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.SetSelectedFolder(string)"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestSetSelectedFolder()
-        //{
-        //    var project = "Workspace/Project";
+            var project = "Workspace/Project";
 
-        //    var presenter = CreatePresenter(true);
+            var presenter = CreatePresenter(view, workspace);
 
-        //    presenter.SetSelectedFolder(project);
+            presenter.SetSelectedFolder(project);
 
-        //    workspace.Received(1).SetSelectedFolder(project);
-        //}
+            workspace.Received(1).SetSelectedFolder(project);
+        }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.SetSelectedFolder(string)"/> method works correctly when given a database node key.
-        ///// </summary>
-        //[Test]
-        //public void TestSetSelectedFolderWithDatabaseNodeKey()
-        //{
-        //    var project = "Workspace/Project";
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.SetSelectedFolder(string)"/> method works correctly when given a database node key.
+        /// </summary>
+        [Test]
+        public void TestSetSelectedFolderWithDatabaseNodeKey()
+        {
+            var workspace = Substitute.For<IWorkspace>();
 
-        //    workspace.HasProject(project).Returns(true);
+            var project = "Workspace/Project";
 
-        //    var presenter = CreatePresenter(true);
+            workspace.HasProject(project).Returns(true);
 
-        //    presenter.SetSelectedFolder("Workspace/Project/Database");
+            var presenter = CreatePresenter(view, workspace);
 
-        //    workspace.Received(1).SetSelectedFolder(project);
-        //}
+            presenter.SetSelectedFolder("Workspace/Project/Database");
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.Synchronise()"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestSynchronise()
-        //{
-        //    var id = "19542B1A-36A5-494F-B6B0-CB562FA36CAC";
+            workspace.Received(1).SetSelectedFolder(project);
+        }
 
-        //    var document = Substitute.For<IDocument>();
-        //    document.ID.Returns(new DocumentID(id));
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Synchronise()"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestSynchronise()
+        {
+            var id = "6E82FF05-3C75-4A59-95D3-AF176EF2571E";
 
-        //    workspace.ActiveDocument.Returns(document);
+            var presenter = CreatePresenter(view, workspace);
 
-        //    var presenter = CreatePresenter(true);
+            presenter.Synchronise();
 
-        //    presenter.Synchronise();
+            view.Received(1).FocusOnSelectedNode();
 
-        //    view.Received(1).FocusOnSelectedNode();
+            view.Received(1).SelectNode(id);
+        }
 
-        //    view.Received(1).SelectNode(id);
-        //}
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.UpdateDocument(WorkspaceDTO, string)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestUpdateDocument()
+        {
+            var port = Substitute.For<IApplicationOutputPort>();
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.UpdateDocument(WorkspaceDTO, string)"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestUpdateDocument()
-        //{
-        //    var id = "19542B1A-36A5-494F-B6B0-CB562FA36CAC";
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    var port = Substitute.For<IApplicationOutputPort>();
+            var id = "19542B1A-36A5-494F-B6B0-CB562FA36CAC";
 
-        //    controller.GetOutputPort<IApplicationOutputPort>().Returns(port);
+            var filename = "Test.slw";
 
-        //    var presenter = CreatePresenter(true);
+            var dto = new WorkspaceDTO()
+            {
+                FileName = filename
+            };
 
-        //    var dto = new WorkspaceDTO()
-        //    {
-        //        FileName = @"C:\Test\Workspace-1"
-        //    };
+            presenter.UpdateDocument(dto, id);
 
-        //    presenter.UpdateDocument(dto, id);
+            port.Received(1).UpdateDocument(Arg.Is<WorkspaceDTO>(ws => ws.FileName == filename), id);
+        }
 
-        //    port.Received(1).UpdateDocument(Arg.Is<WorkspaceDTO>(ws => ws.FileName == @"C:\Test\Workspace-1"), id);
-        //}
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.UpdateWorkspace(WorkspaceDTO)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestUpdateWorkspace()
+        {
+            var port = Substitute.For<IApplicationOutputPort>();
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.UpdateWorkspace(WorkspaceDTO)"/> method works correctly.
-        ///// </summary>
-        //[Test]
-        //public void TestUpdateWorkspace()
-        //{
-        //    var port = Substitute.For<IApplicationOutputPort>();
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    controller.GetOutputPort<IApplicationOutputPort>().Returns(port);
+            var filename = "Test.slw";
 
-        //    var presenter = CreatePresenter(true);
+            var dto = new WorkspaceDTO()
+            {
+                FileName = filename
+            };
 
-        //    var dto = new WorkspaceDTO()
-        //    {
-        //        FileName = @"C:\Test\Workspace-1"
-        //    };
+            presenter.UpdateWorkspace(dto);
 
-        //    presenter.UpdateWorkspace(dto);
-
-        //    port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(ws => ws.FileName == @"C:\Test\Workspace-1"));
-        //}
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(ws => ws.FileName == filename));
+        }
     }
 }
