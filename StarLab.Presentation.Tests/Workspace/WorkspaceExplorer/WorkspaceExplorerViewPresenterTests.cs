@@ -3,15 +3,18 @@
 
 using StarLab.Application;
 using StarLab.Application.Workspace;
-using StarLab.Application.Workspace.Documents;
 using StarLab.Presentation.Workspace.Documents;
-using StarLab.Tests;
 using Stratosoft.Commands;
 using System.Drawing;
-using System.Windows.Forms;
 
 namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 {
+    // TODO: Add tests for the following methods:
+    // CutAndPaste when document exists with Yes/No/Cancel?
+    // CutAndPaste when folder exists with Yes/No/Cancel?
+    // CutAndPAste when source and destination are the same
+    // CopyAndPaste to a subtree to check that infinite recursion is prevented
+
     /// <summary>
     /// A class for performing unit tests on the <see cref="WorkspaceExplorerViewPresenter"/> class.
     /// </summary>
@@ -201,68 +204,107 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             view.Clipboard.Received(1).SetText(key);
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a document.
-        ///// </summary>
-        //[Test]
-        //public void TestCopyAndPasteDocument()
-        //{
-        //    var workspace = new Workspace(new WorkspaceDtoBuilder(@"C:\Test\Workspace-2")
-        //        .AddProject("Project-1")
-        //        .AddFolder("Workspace/Project-1/Folder-1")
-        //        .AddFolder("Workspace/Project-1/Folder-2")
-        //        .AddChart("19542B1A-36A5-494F-B6B0-CB562FA36CAC", "ChartView", "Chart-1.1", "Workspace-1/Project-1/Folder-1")
-        //        .CreateWorkspace());
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a document.
+        /// </summary>
+        [Test]
+        public void TestCopyAndPasteDocument()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    view.Clipboard.GetText().Returns("19542B1A-36A5-494F-B6B0-CB562FA36CAC");
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    var useCase = Substitute.For<IUseCase<ClipboardUseCaseArgs>>();
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
 
-        //    factory.CreateCopyAndPasteUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            presenter.Copy(id);
 
-        //    var presenter = CreatePresenter(true);
+            view.Clipboard.GetText().Returns(id);
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams");
 
-        //    presenter.Copy("19542B1A-36A5-494F-B6B0-CB562FA36CAC");
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1")));
+        }
 
-        //    presenter.Paste("Workspace/Project-1/Folder-2");
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a document.
+        /// </summary>
+        [Test]
+        public void TestCopyAndPasteDocumentWhenDocumentAlreadyExists()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    view.Clipboard.Received(1).SetText("19542B1A-36A5-494F-B6B0-CB562FA36CAC");
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    useCase.Received(1).Execute(Arg.Is<ClipboardUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-2" && args.Source == "19542B1A-36A5-494F-B6B0-CB562FA36CAC" && args.Destination == "Workspace/Project-1/Folder-2"));
-        //}
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a folder.
-        ///// </summary>
-        //[Test]
-        //public void TestCopyAndPasteFolder()
-        //{
-        //    var workspace = new Workspace(new WorkspaceDtoBuilder(@"C:\Test\Workspace-2")
-        //        .AddProject("Project-1")
-        //        .AddFolder("Workspace/Project-1/Folder-1")
-        //        .AddFolder("Workspace/Project-1/Folder-2")
-        //        .CreateWorkspace());
+            presenter.Copy(id);
 
-        //    view.Clipboard.GetText().Returns("Workspace/Project-1/Folder-2");
+            view.Clipboard.GetText().Returns(id);
 
-        //    var useCase = Substitute.For<IUseCase<ClipboardUseCaseArgs>>();
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams");
 
-        //    factory.CreateCopyAndPasteUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1 - Copy") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1")));
+        }
 
-        //    var presenter = CreatePresenter(true);
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a folder.
+        /// </summary>
+        [Test]
+        public void TestCopyAndPasteFolder()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    presenter.Copy("Workspace/Project-1/Folder-2");
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams";
 
-        //    presenter.Paste("Workspace/Project-1/Folder-1");
+            presenter.Copy(path);
 
-        //    view.Clipboard.Received(1).SetText("Workspace/Project-1/Folder-2");
+            view.Clipboard.GetText().Returns(path);
 
-        //    useCase.Received(1).Execute(Arg.Is<ClipboardUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-2" && args.Source == "Workspace/Project-1/Folder-2" && args.Destination == "Workspace/Project-1/Folder-1"));
-        //}
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/Spectra");
+
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 3") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 3")));
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a folder.
+        /// </summary>
+        [Test]
+        public void TestCopyAndPasteFolderWhenDestinationFolderExists()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            WorkspaceDTO? dto = null;
+
+            port.UpdateWorkspace(Arg.Do<WorkspaceDTO>(arg => dto = arg));
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams";
+
+            presenter.Copy(path);
+
+            view.Clipboard.GetText().Returns(path);
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams");
+
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams - Copy") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams - Copy" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams - Copy" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams - Copy" && document.Name == "HR-Diagram 3") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 3")));
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> method throws an exception when the target is an empty string.
@@ -367,72 +409,54 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
             menu.Received(1).AddMenuItem(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<ICommand>());
         }
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a document.
-        ///// </summary>
-        //[Test]
-        //public void TestCutAndPasteDocument()
-        //{
-        //    var workspace = new Workspace(new WorkspaceDtoBuilder(@"C:\Test\Workspace-2")
-        //        .AddProject("Project-1")
-        //        .AddFolder("Workspace/Project-1/Folder-1")
-        //        .AddFolder("Workspace/Project-1/Folder-2")
-        //        .AddChart("19542B1A-36A5-494F-B6B0-CB562FA36CAC", "ChartView", "Chart-1.1", "Workspace-1/Project-1/Folder-1")
-        //        .CreateWorkspace());
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a document.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteDocument()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    view.Clipboard.GetText().Returns("19542B1A-36A5-494F-B6B0-CB562FA36CAC");
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    var useCase = Substitute.For<IUseCase<ClipboardUseCaseArgs>>();
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
 
-        //    factory.CreateCutAndPasteUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
+            presenter.Cut(id);
 
-        //    var presenter = CreatePresenter(true);
+            view.Clipboard.GetText().Returns(id);
 
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams");
 
-        //    presenter.Cut("19542B1A-36A5-494F-B6B0-CB562FA36CAC");
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams" && document.Name == "HR-Diagram 1") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1")));
+        }
 
-        //    presenter.Paste("Workspace/Project-1/Folder-2");
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a folder.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteFolder()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
 
-        //    view.Clipboard.Received(1).SetText("19542B1A-36A5-494F-B6B0-CB562FA36CAC");
+            var presenter = CreatePresenter(view, workspace, port);
 
-        //    useCase.Received(1).Execute(Arg.Is<ClipboardUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-2"
-        //        && args.Source == "19542B1A-36A5-494F-B6B0-CB562FA36CAC"
-        //        && args.Destination == "Workspace/Project-1/Folder-2"));
-        //}
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams";
 
-        ///// <summary>
-        ///// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a folder.
-        ///// </summary>
-        //[Test]
-        //public void TestCutAndPasteFolder()
-        //{
-        //    var workspace = new Workspace(new WorkspaceDtoBuilder(@"C:\Test\Workspace-2")
-        //        .AddProject("Project-1")
-        //        .AddFolder("Workspace/Project-1/Folder-1")
-        //        .AddFolder("Workspace/Project-1/Folder-2")
-        //        .CreateWorkspace());
+            presenter.Cut(path);
 
-        //    view.Clipboard.GetText().Returns("Workspace/Project-1/Folder-2");
+            view.Clipboard.GetText().Returns(path);
 
-        //    var useCase = Substitute.For<IUseCase<ClipboardUseCaseArgs>>();
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/Spectra");
 
-        //    factory.CreateCutAndPasteUseCase(Arg.Any<IWorkspaceOutputPort>()).Returns(useCase);
-
-        //    var presenter = CreatePresenter(true);
-
-        //    presenter.OnEvent(new WorkspaceChangedEventArgs(workspace));
-
-        //    presenter.Cut("Workspace/Project-1/Folder-2");
-
-        //    presenter.Paste("Workspace/Project-1/Folder-1");
-
-        //    view.Clipboard.Received(1).SetText("Workspace/Project-1/Folder-2");
-
-        //    useCase.Received(1).Execute(Arg.Is<ClipboardUseCaseArgs>(args => args.Workspace.FileName == @"C:\Test\Workspace-2"
-        //        && args.Source == "Workspace/Project-1/Folder-2"
-        //        && args.Destination == "Workspace/Project-1/Folder-1"));
-        //}
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 3") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 2") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 3")));
+        }
 
         /// <summary>
         /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> method throws an exception when the target is an empty string.
