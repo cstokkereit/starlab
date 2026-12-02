@@ -3,6 +3,9 @@ using Castle.MicroKernel.Registration;
 using Castle.Windsor;
 using Microsoft.Extensions.Logging;
 using StarLab.Application.Data;
+using StarLab.Application.Data.Import;
+using StarLab.Application.Workspace.Documents.Charts.Overlays;
+using StarLab.Data.Import;
 using StarLab.Data.MongoDB;
 using StarLab.Serialisation;
 using System.Reflection;
@@ -69,6 +72,8 @@ namespace StarLab.Application
             container.Register(
                 Component.For<IQueryBuilder>().ImplementedBy<QueryBuilder>(),
                 Component.For<IDatabaseManager>().ImplementedBy<DatabaseManager>(),
+                Component.For<IFileImportProvider>().ImplementedBy<FileImportProvider>(),
+                Component.For<IOverlayDataProvider>().ImplementedBy<OverlayDataProvider>(),
                 Component.For<ISerialisationService>().ImplementedBy<SerialisationService>(),
                 Classes.FromAssemblyNamed("StarLab.Serialisation").BasedOn<Profile>().WithServiceBase(),
                 Classes.FromAssemblyNamed("StarLab.Application").Where(t => t.Name.EndsWith("Factory")).WithServiceDefaultInterfaces(),
