@@ -53,7 +53,7 @@ namespace StarLab.Application.Workspace
 
                 var name = GetFolderName(folder.Name, destination);
 
-                UpdateWorkspace(workspace, folder, destination, name);
+                CopyFolder(workspace, folder, destination, name);
             }
             else
             {
@@ -61,7 +61,7 @@ namespace StarLab.Application.Workspace
 
                 if (workspace.IsDocument(id))
                 {
-                    UpdateWorkspace(workspace, workspace.GetDocument(id), destination);
+                    CopyDocument(workspace, workspace.GetDocument(id), destination);
                 }
                 else
                 {
@@ -78,9 +78,9 @@ namespace StarLab.Application.Workspace
         /// <param name="workspace">The current <see cref="Workspace"/>.</param>
         /// <param name="source">The source <see cref="Document"/>.</param>
         /// <param name="destination">The destination <see cref="IFolder"/>.</param>
-        private void UpdateWorkspace(Workspace workspace, Document source, IFolder destination)
+        private void CopyDocument(Workspace workspace, Document source, IFolder destination)
         {
-            if (source.Path == destination.Path)
+            if (source.Path == destination.Path || destination.ContainsDocument(source.Name))
             {
                 workspace.AddDocument(new Document(source, GetDocumentName(source.Name, destination), destination));
             }
@@ -97,7 +97,7 @@ namespace StarLab.Application.Workspace
         /// <param name="source">The source <see cref="IFolder"/>.</param>
         /// <param name="destination">The destination <see cref="IFolder"/>.</param>
         /// <param name="name">The new folder name.</param>
-        private void UpdateWorkspace(Workspace workspace, IFolder source, IFolder destination, string name)
+        private void CopyFolder(Workspace workspace, IFolder source, IFolder destination, string name)
         {
             var copy = workspace.AddFolder(name, destination);
 
@@ -108,7 +108,7 @@ namespace StarLab.Application.Workspace
 
             foreach (var folder in source.Folders)
             {
-                UpdateWorkspace(workspace, folder, copy, folder.Name);
+                CopyFolder(workspace, folder, copy, folder.Name);
             }
         }
 
@@ -164,8 +164,7 @@ namespace StarLab.Application.Workspace
             while (destination.ContainsFolder(name))
             {
                 name = $"{seed} ({index++})";
-            }
-            ;
+            };
 
             return name;
         }

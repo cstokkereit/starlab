@@ -34,17 +34,19 @@ namespace StarLab.Application.Workspace
             {
                 throw new Exception(ExceptionMessages.InvalidDestination(args.Destination));
             }
-            
+
+            OutputPort.UpdateWorkspace(Mapper.Map<WorkspaceDTO>(workspace));
+
             OutputPort.ClearClipboard();
         }
 
         /// <summary>
-        /// Mpves the specified source folder or document to the specified destination folder within the workspace hierarchy.
+        /// Moves the specified source folder or document to the specified destination folder within the workspace hierarchy.
         /// </summary>
         /// <param name="workspace">The current <see cref="Workspace"/>.</param>
         /// <param name="source">The key that identifies the document or folder being moved.</param>
         /// <param name="destination">The destination <see cref="IFolder"/>.</param>
-        /// 
+        /// <param name="replace">true to replace the folder in the destination folder with the folder being moved; <c>false</c>.</param>
         /// <exception cref="InvalidOperationException"></exception>
         private void CutAndPaste(Workspace workspace, string source, IFolder destination, bool replace)
         {
@@ -52,12 +54,12 @@ namespace StarLab.Application.Workspace
             {
                 var folder = workspace.GetFolder(source);
 
-                if (FolderNameExists(destination, folder.Name) && replace)
+                if (destination.Path == folder.Path || (FolderNameExists(destination, folder.Name) && !replace))
                 {
-                    workspace.DeleteFolder(GetFolder(workspace, destination, folder.Name));
+                    throw new FolderExistsException(folder.Path, destination.Path);
                 }
 
-                UpdateWorkspace(workspace, folder, destination);
+                MoveFolder(workspace, folder, destination, replace);
             }
             else
             {
@@ -72,7 +74,7 @@ namespace StarLab.Application.Workspace
                         workspace.DeleteDocument(GetDocumentID(destination, document.Name));
                     }
 
-                    UpdateWorkspace(workspace, document, destination);
+                    MoveDocument(workspace, document, destination);
                 }
                 else
                 {
@@ -88,7 +90,7 @@ namespace StarLab.Application.Workspace
         /// <param name="document">The <see cref="Document"/> that is being moved.</param>
         /// <param name="destination">The destination <see cref="IFolder"/>.</param>
         /// <param name="replace">true to replace the document in the destination folder with the document being moved; <c>false</c>.</param>
-        private void UpdateWorkspace(Workspace workspace, Document document, IFolder destination, bool replace)
+        private void MoveDocument(Workspace workspace, Document document, IFolder destination, bool replace)
         {
             workspace.DeleteDocument(document);
 
@@ -107,7 +109,7 @@ namespace StarLab.Application.Workspace
         /// <param name="workspace">The current <see cref="Workspace"/>.</param>
         /// <param name="document">The <see cref="Document"/> that is being moved.</param>
         /// <param name="destination">The destination <see cref="IFolder"/>.</param>
-        private void UpdateWorkspace(Workspace workspace, Document document, IFolder destination)
+        private void MoveDocument(Workspace workspace, Document document, IFolder destination)
         {
             if (document.Path == destination.Path || DocumentNameExists(destination, document.Name))
             {
@@ -117,8 +119,6 @@ namespace StarLab.Application.Workspace
             workspace.DeleteDocument(document);
             document.SetFolder(destination);
             workspace.AddDocument(document);
-
-            OutputPort.UpdateWorkspace(Mapper.Map<WorkspaceDTO>(workspace));
         }
 
         /// <summary>
@@ -128,43 +128,24 @@ namespace StarLab.Application.Workspace
         /// <param name="folder">The <see cref="IFolder"/> that is being moved.</param>
         /// <param name="destination">The <see cref="IFolder"/> that is the destination for the cut folder.</param>
         /// <param name="replace">true to replace the contents of existing folders with the contents of the cut folder in the event of name collisions; <c>false</c>.</param>
-        private void UpdateWorkspace(Workspace workspace, IFolder folder, IFolder destination, bool replace)
+        private void MoveFolder(Workspace workspace, IFolder folder, IFolder destination, bool replace)
         {
             var documents = new List<Document>(folder.Documents);
             var target = GetFolder(workspace, destination, folder.Name);
 
             foreach (var document in documents)
             {
-                UpdateWorkspace(workspace, document, target, replace);
+                MoveDocument(workspace, document, target, replace);
             }
 
             var children = new List<IFolder>(folder.Folders);
 
             foreach (var child in children)
             {
-                UpdateWorkspace(workspace, child, target, replace);
+                MoveFolder(workspace, child, target, replace);
             }
 
             workspace.DeleteFolder(folder);
-        }
-
-        /// <summary>
-        /// Moves the <see cref="IFolder"/> provided to the specified location within the workspace hierarchy.
-        /// </summary>
-        /// <param name="workspace">The current <see cref="Workspace"/>.</param>
-        /// <param name="folder">The <see cref="IFolder"/> that is being moved.</param>
-        /// <param name="destination">The <see cref="IFolder"/> that is the destination for the cut folder.</param>
-        private void UpdateWorkspace(Workspace workspace, IFolder folder, IFolder destination)
-        {
-            if (destination.Path == folder.Path || FolderNameExists(destination, folder.Name))
-            {
-                throw new FolderExistsException(folder.Path, destination.Path);
-            }
-
-            workspace.DeleteFolder(folder);
-            workspace.AddFolder(folder, destination.Path);
-
-            OutputPort.UpdateWorkspace(Mapper.Map<WorkspaceDTO>(workspace));
         }
 
         /// <summary>

@@ -9,11 +9,7 @@ using System.Drawing;
 
 namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 {
-    // TODO: Add tests for the following methods:
-    // CutAndPaste when document exists with Yes/No/Cancel?
-    // CutAndPaste when folder exists with Yes/No/Cancel?
-    // CutAndPAste when source and destination are the same
-    // CopyAndPaste to a subtree to check that infinite recursion is prevented
+    // TODO: CopyAndPaste to a subtree to check that infinite recursion is prevented
 
     /// <summary>
     /// A class for performing unit tests on the <see cref="WorkspaceExplorerViewPresenter"/> class.
@@ -148,8 +144,9 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             view.Received(1).CollapseNode(key);
             view.Received(1).CollapseNode($"{key}/Charts");
-            view.Received(1).CollapseNode($"{key}/Charts/HRDiagrams");
-            view.Received(1).CollapseNode($"{key}/Charts/HRDiagrams/HRDiagrams");
+            view.Received(1).CollapseNode($"{key}/Charts/HRDiagrams1");
+            view.Received(1).CollapseNode($"{key}/Charts/HRDiagrams2");
+            view.Received(1).CollapseNode($"{key}/Charts/HRDiagrams3");
             view.Received(1).CollapseNode($"{key}/Charts/Spectra");
             view.Received(1).CollapseNode($"{key}/Tables");
             view.Received(1).CollapseNode($"{key}/Tables/Brightest");
@@ -173,8 +170,9 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             view.Received(1).CollapseNode(key1);
             view.Received(1).CollapseNode($"{key1}/Charts");
-            view.Received(1).CollapseNode($"{key1}/Charts/HRDiagrams");
-            view.Received(1).CollapseNode($"{key1}/Charts/HRDiagrams/HRDiagrams");
+            view.Received(1).CollapseNode($"{key1}/Charts/HRDiagrams1");
+            view.Received(1).CollapseNode($"{key1}/Charts/HRDiagrams2");
+            view.Received(1).CollapseNode($"{key1}/Charts/HRDiagrams3");
             view.Received(1).CollapseNode($"{key1}/Charts/Spectra");
             view.Received(1).CollapseNode($"{key1}/Tables");
             view.Received(1).CollapseNode($"{key1}/Tables/Brightest");
@@ -220,14 +218,14 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             view.Clipboard.GetText().Returns(id);
 
-            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams");
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams2");
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams" && document.Name == "HR-Diagram 1") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1")));
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2" && document.ID != id && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.ID == id && document.Name == "HR-Diagram 1")));
         }
 
         /// <summary>
-        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly for a document.
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly when a document with the same name already exists in the destination folder.
         /// </summary>
         [Test]
         public void TestCopyAndPasteDocumentWhenDocumentAlreadyExists()
@@ -242,10 +240,36 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             view.Clipboard.GetText().Returns(id);
 
-            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams");
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams3");
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1 - Copy") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1")));
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams3" && document.ID != id && document.Name == "HR-Diagram 1 - Copy") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.ID == id && document.Name == "HR-Diagram 1")));
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Copy(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly when a document with the same name already exists in the destination folder.
+        /// </summary>
+        [Test]
+        public void TestCopyAndPasteDocumentWhenSourceAndDestinationAreTheSame()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            WorkspaceDTO? dto = null;
+
+            port.UpdateWorkspace(Arg.Do<WorkspaceDTO>(arg => dto = arg));
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
+
+            presenter.Copy(id);
+
+            view.Clipboard.GetText().Returns(id);
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams1");
+
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.ID != id && document.Name == "HR-Diagram 1 - Copy") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.ID == id && document.Name == "HR-Diagram 1")));
         }
 
         /// <summary>
@@ -258,21 +282,21 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             var presenter = CreatePresenter(view, workspace, port);
 
-            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams";
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams1";
 
             presenter.Copy(path);
 
             view.Clipboard.GetText().Returns(path);
 
-            presenter.Paste("Workspace/Henry Draper Catalog/Charts/Spectra");
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams2");
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 1") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 2") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 3") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 2") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 3")));
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2/HRDiagrams1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2/HRDiagrams1" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2/HRDiagrams1" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2/HRDiagrams1" && document.Name == "HR-Diagram 3") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 3")));
         }
 
         /// <summary>
@@ -289,21 +313,21 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             var presenter = CreatePresenter(view, workspace, port);
 
-            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams";
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams1";
 
             presenter.Copy(path);
 
             view.Clipboard.GetText().Returns(path);
 
-            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams");
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts2");
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams - Copy") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams - Copy" && document.Name == "HR-Diagram 1") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams - Copy" && document.Name == "HR-Diagram 2") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams - Copy" && document.Name == "HR-Diagram 3") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 2") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 3")));
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1 - Copy") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1 - Copy" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1 - Copy" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1 - Copy" && document.Name == "HR-Diagram 3") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 3")));
         }
 
         /// <summary>
@@ -425,10 +449,111 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             view.Clipboard.GetText().Returns(id);
 
-            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams");
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams2");
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams" && document.Name == "HR-Diagram 1") &&
-                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1")));
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2" && document.ID == id && document.Name == "HR-Diagram 1") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.ID == id && document.Name == "HR-Diagram 1")));
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly when a document with the same name already exists in the destination folder and the Cancel option is selected.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteDocumentWhenDocumentAlreadyExistsWithCancelOptionSelected()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
+
+            view.Clipboard.GetText().Returns(id);
+
+            presenter.Cut(id);
+
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.YesNoCancel).Returns(InteractionResult.Cancel);
+
+            port.ClearReceivedCalls();
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams3");
+
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+
+            view.Clipboard.Received(1).Clear();
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly when a document with the same name already exists in the destination folder and the No option is selected.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteDocumentWhenDocumentAlreadyExistsWithNoOptionSelected()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
+
+            view.Clipboard.GetText().Returns(id);
+
+            presenter.Cut(id);
+
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.YesNoCancel).Returns(InteractionResult.No);
+
+            port.ClearReceivedCalls();
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams3");
+
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+
+            view.Clipboard.DidNotReceive().Clear();
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly when a document with the same name already exists in the destination folder and the Yes option is selected.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteDocumentWhenDocumentAlreadyExistsWithYesOptionSelected()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
+
+            view.Clipboard.GetText().Returns(id);
+
+            presenter.Cut(id);
+
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.YesNoCancel).Returns(InteractionResult.Yes);
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams3");
+
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams3" && document.ID == id && document.Name == "HR-Diagram 1") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.ID == id && document.Name == "HR-Diagram 1")));
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods do nothing when the source and destination are the same.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteDocumentWhenSourceAndDestinationAreTheSame()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var id = "FB97BA9C-7B51-43F9-9025-ED54A90DB990";
+
+            presenter.Cut(id);
+
+            view.Clipboard.GetText().Returns(id);
+
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OK).Returns(InteractionResult.OK);
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams");
+
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
         }
 
         /// <summary>
@@ -441,21 +566,130 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             var presenter = CreatePresenter(view, workspace, port);
 
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams1";
+
+            presenter.Cut(path);
+
+            view.Clipboard.GetText().Returns(path);
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams2");
+
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2/HRDiagrams1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2/HRDiagrams1" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2/HRDiagrams1" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams2/HRDiagrams1" && document.Name == "HR-Diagram 3") &&
+                                                                         !dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 1") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 2") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 3")));
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly when a folder with the same name already exists in the destination folder and the Cancel option is selected.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteFolderWhenFolderAlreadyExistsWithCancelOptionSelected()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams1";
+
+            view.Clipboard.GetText().Returns(path);
+
+            presenter.Cut(path);
+
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.YesNoCancel).Returns(InteractionResult.Cancel);
+
+            port.ClearReceivedCalls();
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts2");
+
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+
+            view.Clipboard.Received(1).Clear();
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly when a folder with the same name already exists in the destination folder and the No option is selected.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteFolderWhenFolderAlreadyExistsWithNoOptionSelected()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams1";
+
+            view.Clipboard.GetText().Returns(path);
+
+            presenter.Cut(path);
+
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.YesNoCancel).Returns(InteractionResult.No);
+
+            port.ClearReceivedCalls();
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts2");
+
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
+
+            view.Clipboard.DidNotReceive().Clear();
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods work correctly when a folder with the same name already exists in the destination folder and the Yes option is selected.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteFolderWhenFolderAlreadyExistsWithYesOptionSelected()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            var presenter = CreatePresenter(view, workspace, port);
+
+            var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams1";
+
+            view.Clipboard.GetText().Returns(path);
+
+            presenter.Cut(path);
+
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Error, InteractionResponses.YesNoCancel).Returns(InteractionResult.Yes);
+
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts2");
+
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1" && document.Name == "HR-Diagram 1") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1" && document.ID == "E24FA5BD-FB27-41C9-AED1-25B837A6C152" && document.Name == "HR-Diagram 2") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1" && document.Name == "HR-Diagram 3") &&
+                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts2/HRDiagrams1" && document.Name == "HR-Diagram 4") &&
+                                                                         !dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 1") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 2") &&
+                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams1" && document.Name == "HR-Diagram 3")));
+        }
+
+        /// <summary>
+        /// Test that the <see cref="WorkspaceExplorerViewPresenter.Cut(string)"/> and <see cref="WorkspaceExplorerViewPresenter.Paste(string)"/> methods do nothing when the source and destination are the same.
+        /// </summary>
+        [Test]
+        public void TestCutAndPasteFolderWhenSourceAndDestinationAreTheSame()
+        {
+            var port = Substitute.For<IWorkspaceOutputPort>();
+
+            var presenter = CreatePresenter(view, workspace, port);
+
             var path = "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams";
 
             presenter.Cut(path);
 
             view.Clipboard.GetText().Returns(path);
 
-            presenter.Paste("Workspace/Henry Draper Catalog/Charts/Spectra");
+            controller.ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OK).Returns(InteractionResult.OK);
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Exists(folder => folder.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 1") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 2") &&
-                                                                         dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/Spectra/HRDiagrams" && document.Name == "HR-Diagram 3") &&
-                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 1") &&
-                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 2") &&
-                                                                         !dto.Projects[0].Documents.Exists(document => document.Path == "Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" && document.Name == "HR-Diagram 3")));
+            presenter.Paste("Workspace/Henry Draper Catalog/Charts/HRDiagrams");
+
+            port.DidNotReceive().UpdateWorkspace(Arg.Any<WorkspaceDTO>());
         }
 
         /// <summary>
@@ -504,7 +738,7 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             presenter.DeleteDocument(id);
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Count == 2 && !dto.Projects[0].Documents.Exists(document => document.ID == id)));
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Documents.Count == 5 && !dto.Projects[0].Documents.Exists(document => document.ID == id)));
         }
 
         /// <summary>
@@ -542,7 +776,7 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             controller.DidNotReceive().ShowMessage(Arg.Any<string>(), InteractionType.Warning, InteractionResponses.OKCancel);
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Count == 6 && !dto.Projects[0].Folders.Exists(folder => folder.Path == path)));
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Count == 9 && !dto.Projects[0].Folders.Exists(folder => folder.Path == path)));
         }
 
         /// <summary>
@@ -580,7 +814,7 @@ namespace StarLab.Presentation.Workspace.WorkspaceExplorer
 
             presenter.DeleteFolder(path);
 
-            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Count == 3 && !dto.Projects[0].Folders.Exists(folder => folder.Path == path)));
+            port.Received(1).UpdateWorkspace(Arg.Is<WorkspaceDTO>(dto => dto.Projects[0].Folders.Count == 5 && !dto.Projects[0].Folders.Exists(folder => folder.Path == path)));
         }
 
         /// <summary>
