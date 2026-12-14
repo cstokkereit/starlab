@@ -35,14 +35,14 @@ namespace StarLab.Application
 
             try
             {
-                var location = Directory.GetParent(Assembly.GetExecutingAssembly().Location);
+                var location = Directory.GetParent(AppContext.BaseDirectory);
 
                 if (location != null)
                 {
                     folder = location.FullName;
                 }
 
-                resources = Path.GetFullPath($"{folder}..\\..\\..\\..\\Resources");
+                resources = Path.GetFullPath($"{folder}..\\..\\..\\Resources");
             }
             catch (Exception)
             {

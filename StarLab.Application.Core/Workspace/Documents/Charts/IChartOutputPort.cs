@@ -1,4 +1,6 @@
-﻿namespace StarLab.Application.Workspace.Documents.Charts
+﻿using StarLab.Application.Workspace.Documents.Charts.Overlays;
+
+namespace StarLab.Application.Workspace.Documents.Charts
 {
     /// <summary>
     /// Used by a <see cref="UseCase{TOutputPort}"/> to update the document.
@@ -8,9 +10,8 @@
         /// <summary>
         /// Adds an overlay to the chart.
         /// </summary>
-        /// <param name="name">The name of the overlay.</param>
-        /// <param name="dto">A <see cref="LabelledPointDTO"/> that contains the overlay data.</param>
-        void AddOverlay(string name, LabelledPointDTO dto);
+        /// <param name="dto">An <see cref="OverlayDTO"/> that specifies the content of the overlay.</param>
+        void AddOverlay(OverlayDTO dto);
 
         /// <summary>
         /// Applies the new chart settings to the preview.

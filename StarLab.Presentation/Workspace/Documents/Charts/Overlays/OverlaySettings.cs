@@ -1,6 +1,4 @@
-﻿using StarLab.Application.Workspace.Documents.Charts.Overlays;
-
-namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
+﻿namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
 {
     /// <summary>
     /// Represents the current state of an overlay while the chart is being configured.
@@ -17,7 +15,6 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
             Font = new Font(overlay.Font.Family, overlay.Font.Size, false, false, false);
 
             Name = overlay.Name;
-            Type = overlay.Type;
         }
 
         /// <summary>
@@ -29,11 +26,6 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
         /// Gets the overlay name.
         /// </summary>
         public string Name { get; }
-
-        /// <summary>
-        /// Gets the overlay name.
-        /// </summary>
-        public OverlayType Type { get; }
 
         /// <summary>
         /// Sets the font for the overlay.

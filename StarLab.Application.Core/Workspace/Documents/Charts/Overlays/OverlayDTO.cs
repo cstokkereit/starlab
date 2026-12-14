@@ -7,6 +7,8 @@
     {
         public OverlayDTO()
         {
+            Labels = new List<OverlayLabelDTO>();
+
             Colour = string.Empty;
             Font = new FontDTO();
             Name = string.Empty;
@@ -16,9 +18,9 @@
 
         public FontDTO Font;
 
-        public string Name;
+        public IEnumerable<OverlayLabelDTO> Labels;
 
-        public OverlayType Type;
+        public string Name;
 
         public bool Visible;
     }

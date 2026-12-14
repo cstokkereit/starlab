@@ -1,0 +1,4696 @@
+{
+  "labels": [
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.59"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.14"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.128"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7600"
+        },
+        {
+          "name": "Luminosity",
+          "value": "56"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A3"
+        }
+      ],
+      "text": "Acamar"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.74"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.66"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.16"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "15000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "3493"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B3"
+        }
+      ],
+      "text": "Achernar"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "4.57"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.02"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.58"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5879"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1.13"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G0"
+        }
+      ],
+      "text": "Achird"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.92"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.08"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.08"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "28000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "31600"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B1"
+        }
+      ],
+      "text": "Acrab"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.77"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.26"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "28950"
+        },
+        {
+          "name": "Luminosity",
+          "value": "31110"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B0.5"
+        }
+      ],
+      "text": "Acrux"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.46"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.15"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.14"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.04"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7943"
+        },
+        {
+          "name": "Luminosity",
+          "value": "49"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A7"
+        }
+      ],
+      "text": "Acubens"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.19"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.07"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.30"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6900"
+        },
+        {
+          "name": "Luminosity",
+          "value": "223"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F0"
+        }
+      ],
+      "text": "Adhafera"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.97"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.93"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.21"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "22500"
+        },
+        {
+          "name": "Luminosity",
+          "value": "19900"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B2"
+        }
+      ],
+      "text": "Adhara"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.55"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.98"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.08"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4842"
+        },
+        {
+          "name": "Luminosity",
+          "value": "45.7"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Adhil"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.145"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.014"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4880"
+        },
+        {
+          "name": "Luminosity",
+          "value": "79.4"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Ain"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.91"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.34"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.43"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4702"
+        },
+        {
+          "name": "Luminosity",
+          "value": "3464"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K1"
+        }
+      ],
+      "text": "Ainalrami"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.71"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.15"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "19525"
+        },
+        {
+          "name": "Luminosity",
+          "value": "19095"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B2.5"
+        }
+      ],
+      "text": "Aladfar"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.08"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.22"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.35"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6590"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1285"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F2"
+        }
+      ],
+      "text": "Albaldah"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.46"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.029"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.001"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9622"
+        },
+        {
+          "name": "Luminosity",
+          "value": "161"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A1"
+        }
+      ],
+      "text": "Albali"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.45"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.13"
+        },
+        {
+          "name": "ColourIndex(V-R)",
+          "value": "0.92"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4358"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1259"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Albireo"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "3.25"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.00"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.34"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6985"
+        },
+        {
+          "name": "Luminosity",
+          "value": "4.31"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F1"
+        }
+      ],
+      "text": "Alchiba"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "2.00"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.08"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.16"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7910"
+        },
+        {
+          "name": "Luminosity",
+          "value": "13.98"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A5"
+        }
+      ],
+      "text": "Alcor"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.62"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.34"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.09"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "12258"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1750"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B7"
+        }
+      ],
+      "text": "Alcyone"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.641"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.92"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.44"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3900"
+        },
+        {
+          "name": "Luminosity",
+          "value": "439"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K5"
+        }
+      ],
+      "text": "Aldebaran"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.57"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.12"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.21"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7700"
+        },
+        {
+          "name": "Luminosity",
+          "value": "18.1"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A8"
+        }
+      ],
+      "text": "Alderamin"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.05"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.307"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.121"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "12520"
+        },
+        {
+          "name": "Luminosity",
+          "value": "373"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Aldhanab"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.88"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.43"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.11"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "15000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "883"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B6"
+        }
+      ],
+      "text": "Aldibah"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.06"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.46"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.13"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "13614"
+        },
+        {
+          "name": "Luminosity",
+          "value": "676"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B6"
+        }
+      ],
+      "text": "Aldulfin"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.03"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.95"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.22"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "23600"
+        },
+        {
+          "name": "Luminosity",
+          "value": "20000"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B1"
+        }
+      ],
+      "text": "Alfirk"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.98"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.69"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.94"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5030"
+        },
+        {
+          "name": "Luminosity",
+          "value": "40.4"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G8.5"
+        }
+      ],
+      "text": "Algedi"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.51"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.85"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.23"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "22000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "6000"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B2"
+        }
+      ],
+      "text": "Algenib"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.27"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.00"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.15"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4457"
+        },
+        {
+          "name": "Luminosity",
+          "value": "250"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Algieba"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.07"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.37"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.05"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "13000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "182"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Algol"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.2"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.050"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.045"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "10400"
+        },
+        {
+          "name": "Luminosity",
+          "value": "69"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A0"
+        }
+      ],
+      "text": "Algorab"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.68"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.137"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.005"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9190"
+        },
+        {
+          "name": "Luminosity",
+          "value": "207.3"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A1"
+        }
+      ],
+      "text": "Alhena"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.2"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.02"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.02"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8908"
+        },
+        {
+          "name": "Luminosity",
+          "value": "104.4"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A1"
+        }
+      ],
+      "text": "Alioth"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.74"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.860"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.030"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4699"
+        },
+        {
+          "name": "Luminosity",
+          "value": "56.4"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Aljahna"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.67"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.68"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.19"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "17870"
+        },
+        {
+          "name": "Luminosity",
+          "value": "574"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B3"
+        }
+      ],
+      "text": "Alkaid"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.47"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.06"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.31"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.15"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "20"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F2"
+        }
+      ],
+      "text": "Alkalurops"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.63"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": ""
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9060"
+        },
+        {
+          "name": "Luminosity",
+          "value": ""
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A0"
+        }
+      ],
+      "text": "Alkaphra"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.83"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.14"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.61"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6061"
+        },
+        {
+          "name": "Luminosity",
+          "value": "43.2"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F8"
+        }
+      ],
+      "text": "Alkarab"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.44"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.079"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4691"
+        },
+        {
+          "name": "Luminosity",
+          "value": "66.0"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K1"
+        }
+      ],
+      "text": "Alkes"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-9.1"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.30"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.54"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7750"
+        },
+        {
+          "name": "Luminosity",
+          "value": "38875"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F0"
+        }
+      ],
+      "text": "Almaaz"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.08"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.58"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.37"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.68"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4248"
+        },
+        {
+          "name": "Luminosity",
+          "value": "2987"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Almach"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.721"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.47"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.13"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "14245"
+        },
+        {
+          "name": "Luminosity",
+          "value": "520"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B6"
+        }
+      ],
+      "text": "Alnair"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.395"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.77"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.006"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4864"
+        },
+        {
+          "name": "Luminosity",
+          "value": "73.45"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Alnasl"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-6.89"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-1.03"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.18"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "25000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "271000"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B0"
+        }
+      ],
+      "text": "Alnilam"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-6.0"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-1.06"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.11"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "29500"
+        },
+        {
+          "name": "Luminosity",
+          "value": "250000"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "O9.5"
+        }
+      ],
+      "text": "Alnitak"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-4.12"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.70"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.13"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "25200"
+        },
+        {
+          "name": "Luminosity",
+          "value": "24000"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B1"
+        }
+      ],
+      "text": "Alniyat"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.743"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.73"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.45"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4117"
+        },
+        {
+          "name": "Luminosity",
+          "value": "971"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K3"
+        }
+      ],
+      "text": "Alphard"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.16"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.03"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.02"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9700"
+        },
+        {
+          "name": "Luminosity",
+          "value": "74"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A0"
+        }
+      ],
+      "text": "Alphecca"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.193"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.46"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.06"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "-0.10"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "11950"
+        },
+        {
+          "name": "Luminosity",
+          "value": "158"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Alpheratz"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.52"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.730"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.796"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4937"
+        },
+        {
+          "name": "Luminosity",
+          "value": "457"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G7"
+        }
+      ],
+      "text": "Alpherg"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "2.73"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.01"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.47"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": ""
+        },
+        {
+          "name": "Luminosity",
+          "value": ""
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F7"
+        }
+      ],
+      "text": "Alrakis"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.50"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": ""
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "10000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "53.7"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A0"
+        }
+      ],
+      "text": "Alrescha"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.3"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": ""
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9226"
+        },
+        {
+          "name": "Luminosity",
+          "value": "146.7"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A0"
+        }
+      ],
+      "text": "Alruba"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "5.89"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.386"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.791"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5336"
+        },
+        {
+          "name": "Luminosity",
+          "value": "0.44"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Alsafi"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.09"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.550"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3921"
+        },
+        {
+          "name": "Luminosity",
+          "value": "782.4"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K4"
+        }
+      ],
+      "text": "Alsciaukat"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.02"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.07"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.04"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9440"
+        },
+        {
+          "name": "Luminosity",
+          "value": "67"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A1"
+        }
+      ],
+      "text": "Alsephina"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "3.03"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.48"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.86"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.49"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5163"
+        },
+        {
+          "name": "Luminosity",
+          "value": "6.18"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G9.5"
+        }
+      ],
+      "text": "Alshain"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.32"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.11"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.04"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "10200"
+        },
+        {
+          "name": "Luminosity",
+          "value": "89"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B9.5"
+        }
+      ],
+      "text": "Alshat"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "2.22"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.09"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.22"
+        },
+        {
+          "name": "ColourIndex(V-R)",
+          "value": "0.14"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.13"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7990"
+        },
+        {
+          "name": "Luminosity",
+          "value": "10.6"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A7"
+        }
+      ],
+      "text": "Altair"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.62"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.78"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.00"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4831"
+        },
+        {
+          "name": "Luminosity",
+          "value": "59"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G9"
+        }
+      ],
+      "text": "Altais"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.70"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.82"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.54"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4152"
+        },
+        {
+          "name": "Luminosity",
+          "value": "541.4"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K4"
+        }
+      ],
+      "text": "Alterf"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-7.0"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.708"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.087"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "15800"
+        },
+        {
+          "name": "Luminosity",
+          "value": "163800"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B5"
+        }
+      ],
+      "text": "Aludra"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "4.66"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.04"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.59"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6005"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1.21"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F8.5"
+        }
+      ],
+      "text": "Alula Australis"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.47"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.550"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.400"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4422"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1242"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K3"
+        }
+      ],
+      "text": "Alula Borealis"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": ""
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8019"
+        },
+        {
+          "name": "Luminosity",
+          "value": "24"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A5"
+        }
+      ],
+      "text": "Alya"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "2.14"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.06"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.43"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6480"
+        },
+        {
+          "name": "Luminosity",
+          "value": "11.574"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F5"
+        }
+      ],
+      "text": "Alzir"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.23"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.818"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.983"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4864"
+        },
+        {
+          "name": "Luminosity",
+          "value": "72"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G8"
+        }
+      ],
+      "text": "Ancha"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.008"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.63"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.92"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5049"
+        },
+        {
+          "name": "Luminosity",
+          "value": "44.36"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Angetenar"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.52"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.903"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.092"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4770"
+        },
+        {
+          "name": "Luminosity",
+          "value": "83"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0.5"
+        }
+      ],
+      "text": "Ankaa"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.36"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.81"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.487"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3967"
+        },
+        {
+          "name": "Luminosity",
+          "value": "416"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "M1"
+        }
+      ],
+      "text": "Anser"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-5.28"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.34"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.83"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3660"
+        },
+        {
+          "name": "Luminosity",
+          "value": "75900"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "M1.5"
+        }
+      ],
+      "text": "Antares"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.30"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.28"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.23"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4286"
+        },
+        {
+          "name": "Luminosity",
+          "value": "170"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K1.5"
+        }
+      ],
+      "text": "Arcturus"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.20"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.07"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.34"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7035"
+        },
+        {
+          "name": "Luminosity",
+          "value": "20"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F2"
+        }
+      ],
+      "text": "Arkab Posterior"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.32"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.39"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.10"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "11960"
+        },
+        {
+          "name": "Luminosity",
+          "value": "324"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B9"
+        }
+      ],
+      "text": "Arkab Prior"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-5.28"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.386"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.2"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7253"
+        },
+        {
+          "name": "Luminosity",
+          "value": "27000"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F0"
+        }
+      ],
+      "text": "Arneb"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.11"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.05"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.08"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8230"
+        },
+        {
+          "name": "Luminosity",
+          "value": "14.9"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A2.5"
+        }
+      ],
+      "text": "Ascella"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.843"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.99"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.08"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4684"
+        },
+        {
+          "name": "Luminosity",
+          "value": "59.5"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Asellus Australis"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.1"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.03"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.010"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9311"
+        },
+        {
+          "name": "Luminosity",
+          "value": "43.3"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A1"
+        }
+      ],
+      "text": "Asellus Borealis"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.74"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.37"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.68"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5084"
+        },
+        {
+          "name": "Luminosity",
+          "value": "44"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G5"
+        }
+      ],
+      "text": "Ashlesha"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-5.1"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.16"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.18"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7500"
+        },
+        {
+          "name": "Luminosity",
+          "value": "4900"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A7"
+        }
+      ],
+      "text": "Aspidiske"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.34"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.04"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "11041"
+        },
+        {
+          "name": "Luminosity",
+          "value": "100"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Asterope"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.58"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.70"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.91"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5018"
+        },
+        {
+          "name": "Luminosity",
+          "value": "65.6"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G8"
+        }
+      ],
+      "text": "Athebyne"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-4.4"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.75"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.05"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "22700"
+        },
+        {
+          "name": "Luminosity",
+          "value": ""
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B1"
+        }
+      ],
+      "text": "Atik"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.82"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.36"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.08"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "12525"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1260"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Atlas"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.68"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.56"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.44"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4043"
+        },
+        {
+          "name": "Luminosity",
+          "value": "4634"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Atria"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-4.3"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.19"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.27"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4460"
+        },
+        {
+          "name": "Luminosity",
+          "value": "8128"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K3"
+        }
+      ],
+      "text": "Avior"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.91"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.11"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "14863"
+        },
+        {
+          "name": "Luminosity",
+          "value": "6433"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B3"
+        }
+      ],
+      "text": "Azelfafage"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.83"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.98"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.12"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4742"
+        },
+        {
+          "name": "Luminosity",
+          "value": "57.5"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K1"
+        }
+      ],
+      "text": "Azha"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.89"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.18"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.25"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4712"
+        },
+        {
+          "name": "Luminosity",
+          "value": "6824"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G6"
+        }
+      ],
+      "text": "Azmidi"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "13.21"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.257"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.713"
+        },
+        {
+          "name": "ColourIndex(V-R)",
+          "value": "1.213"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "1.557"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3339"
+        },
+        {
+          "name": "Luminosity",
+          "value": "0.00340"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "M4"
+        }
+      ],
+      "text": "Barnard's Star"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.54"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.076"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.131"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4581"
+        },
+        {
+          "name": "Luminosity",
+          "value": "240"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Baten Kaitos"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.82"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.80"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.49"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3990"
+        },
+        {
+          "name": "Luminosity",
+          "value": "426"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K4"
+        }
+      ],
+      "text": "Beemim"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.18"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.10"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.32"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6963"
+        },
+        {
+          "name": "Luminosity",
+          "value": "27"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F0"
+        }
+      ],
+      "text": "Beid"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.78"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.86"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.21"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "22017"
+        },
+        {
+          "name": "Luminosity",
+          "value": "7410"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B2"
+        }
+      ],
+      "text": "Bellatrix"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-5.85"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "2.06"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.85"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3779"
+        },
+        {
+          "name": "Luminosity",
+          "value": "87100"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "M1"
+        }
+      ],
+      "text": "Betelgeuse"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.08"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.38"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.10"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "11900"
+        },
+        {
+          "name": "Luminosity",
+          "value": "160"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Bharani"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.24"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.086"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7872"
+        },
+        {
+          "name": "Luminosity",
+          "value": "23.7"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A2"
+        }
+      ],
+      "text": "Biham"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.77"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.914"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.035"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.51"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4782"
+        },
+        {
+          "name": "Luminosity",
+          "value": "52.7"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Botein"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.5"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.94"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.70"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3596"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1800"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "M2.5"
+        }
+      ],
+      "text": "Brachium"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.9"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.187"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.181"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8140"
+        },
+        {
+          "name": "Luminosity",
+          "value": "36.0"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A7"
+        }
+      ],
+      "text": "Bunda"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-5.71"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.10"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.15"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7400"
+        },
+        {
+          "name": "Luminosity",
+          "value": "16600"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A9"
+        }
+      ],
+      "text": "Canopus"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.296"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.44"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.80"
+        },
+        {
+          "name": "ColourIndex(V-R)",
+          "value": "-0.3"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.44"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4970"
+        },
+        {
+          "name": "Luminosity",
+          "value": "78.7"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G3"
+        }
+      ],
+      "text": "Capella"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.3"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.11"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.34"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7079"
+        },
+        {
+          "name": "Luminosity",
+          "value": "21.3"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F2"
+        }
+      ],
+      "text": "Caph"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.986"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.03"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "10286"
+        },
+        {
+          "name": "Luminosity",
+          "value": ""
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A1"
+        }
+      ],
+      "text": "Castor"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.62"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.68"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.96"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4937"
+        },
+        {
+          "name": "Luminosity",
+          "value": "55.3"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G8"
+        }
+      ],
+      "text": "Castula"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.77"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.253"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.170"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4559"
+        },
+        {
+          "name": "Luminosity",
+          "value": "57.7"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Celebrai"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.76"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.33"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.046"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "12800"
+        },
+        {
+          "name": "Luminosity",
+          "value": "344"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B7"
+        }
+      ],
+      "text": "Celaeno"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "4.17"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.24"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.70"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5974"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1.879"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G3"
+        }
+      ],
+      "text": "Cervantes"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "4.29"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.624"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5880"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1.62"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G1"
+        }
+      ],
+      "text": "Chalawan"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.416"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": ""
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7800"
+        },
+        {
+          "name": "Luminosity",
+          "value": "59"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G9"
+        }
+      ],
+      "text": "Chamukuy"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "4.64"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.05"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.59"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5867"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1.254"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G0"
+        }
+      ],
+      "text": "Chara"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.19"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.07"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.02"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9480"
+        },
+        {
+          "name": "Luminosity",
+          "value": "118"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A2"
+        }
+      ],
+      "text": "Chertan"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "5.50"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.63"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.87"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5172"
+        },
+        {
+          "name": "Luminosity",
+          "value": "0.617"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Copernicus"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.16"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.32"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.12"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "11600"
+        },
+        {
+          "name": "Luminosity",
+          "value": "101"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A0"
+        }
+      ],
+      "text": "Cor Caroli"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.29"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.01"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.00"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "10052"
+        },
+        {
+          "name": "Luminosity",
+          "value": "70"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A2"
+        }
+      ],
+      "text": "Cujam"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.124"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.110"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.08"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8357"
+        },
+        {
+          "name": "Luminosity",
+          "value": "45"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A3"
+        }
+      ],
+      "text": "Cursa"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.03"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.27"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.79"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4870"
+        },
+        {
+          "name": "Luminosity",
+          "value": "501"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Dabih"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "3.08"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.082"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.581"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6240"
+        },
+        {
+          "name": "Luminosity",
+          "value": "4.87"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F6"
+        }
+      ],
+      "text": "Dalim"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-7.835"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.23"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.09"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8900"
+        },
+        {
+          "name": "Luminosity",
+          "value": "117500"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A2"
+        }
+      ],
+      "text": "Deneb"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "2.48"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.07"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.31"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "7000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "8.5"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A7"
+        }
+      ],
+      "text": "Deneb Algedi"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.93"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.07"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.09"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8262"
+        },
+        {
+          "name": "Luminosity",
+          "value": "12.9"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A3"
+        }
+      ],
+      "text": "Denebola"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "3.82"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.06"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.45"
+        },
+        {
+          "name": "ColourIndex(V-R)",
+          "value": "0.2"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.2"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6365"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1.72"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F5"
+        }
+      ],
+      "text": "Diadem"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.13"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.88"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.01"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4792"
+        },
+        {
+          "name": "Luminosity",
+          "value": "149.7"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Diphda"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.43"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.920"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.124"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "29700"
+        },
+        {
+          "name": "Luminosity",
+          "value": "28000"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B0.3"
+        }
+      ],
+      "text": "Dschubba"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.94"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.93"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.07"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4810"
+        },
+        {
+          "name": "Luminosity",
+          "value": "339"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Dubhe"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "4.58"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.01"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.43"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "6544"
+        },
+        {
+          "name": "Luminosity",
+          "value": ""
+        },
+        {
+          "name": "SpectralClass",
+          "value": "F5"
+        }
+      ],
+      "text": "Dziban"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.99"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.230"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.116"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4504"
+        },
+        {
+          "name": "Luminosity",
+          "value": "52.8"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Edasich"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.77"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.40"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.12"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "13484"
+        },
+        {
+          "name": "Luminosity",
+          "value": "940"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B6"
+        }
+      ],
+      "text": "Electra"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.68"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.683"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5534"
+        },
+        {
+          "name": "Luminosity",
+          "value": "12.6"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G2"
+        }
+      ],
+      "text": "Elgafar"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.72"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.11"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "9916"
+        },
+        {
+          "name": "Luminosity",
+          "value": "472"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Elkurud"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.42"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.49"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.13"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "13600"
+        },
+        {
+          "name": "Luminosity",
+          "value": "564"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B7"
+        }
+      ],
+      "text": "Elnath"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.93"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.87"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.52"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3964"
+        },
+        {
+          "name": "Luminosity",
+          "value": "598"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K5"
+        }
+      ],
+      "text": "Eltanin"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-4.142"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.722"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.527"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4100"
+        },
+        {
+          "name": "Luminosity",
+          "value": "8508"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Enif"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "2.62"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.94"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.03"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4806"
+        },
+        {
+          "name": "Luminosity",
+          "value": "11.6"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K1"
+        }
+      ],
+      "text": "Errai"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.10"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": ""
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.18"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4449"
+        },
+        {
+          "name": "Luminosity",
+          "value": "129.26"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K1.5"
+        }
+      ],
+      "text": "Fafnir"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.35"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.918"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.187"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "25230"
+        },
+        {
+          "name": "Luminosity",
+          "value": "21900"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B1"
+        }
+      ],
+      "text": "Fang"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.74"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.10"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.02"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "10400"
+        },
+        {
+          "name": "Luminosity",
+          "value": "155"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A0"
+        }
+      ],
+      "text": "Fawaris"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.43"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.93"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.57"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3875"
+        },
+        {
+          "name": "Luminosity",
+          "value": "721"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K5"
+        }
+      ],
+      "text": "Felis"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.72"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.08"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.09"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8590"
+        },
+        {
+          "name": "Luminosity",
+          "value": "16.63"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A4"
+        }
+      ],
+      "text": "Fomalhaut"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.8"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.89"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.19"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "21500"
+        },
+        {
+          "name": "Luminosity",
+          "value": "7200"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B2"
+        }
+      ],
+      "text": "Fulu"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.01"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.48"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.12"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "15500"
+        },
+        {
+          "name": "Luminosity",
+          "value": "523.6"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B6"
+        }
+      ],
+      "text": "Fumalsamakah"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-2.21"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.71"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.195"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "18700"
+        },
+        {
+          "name": "Luminosity",
+          "value": "3603"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B2.5"
+        }
+      ],
+      "text": "Furud"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.24"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.19"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.17"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4535"
+        },
+        {
+          "name": "Luminosity",
+          "value": "93"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Fuyue"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.68"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.78"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.59"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3689"
+        },
+        {
+          "name": "Luminosity",
+          "value": "830"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "M3.5"
+        }
+      ],
+      "text": "Gacrux"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.14"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.97"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.62"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3761"
+        },
+        {
+          "name": "Luminosity",
+          "value": "884"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "M0"
+        }
+      ],
+      "text": "Giausar"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.63"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.63"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.42"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4210"
+        },
+        {
+          "name": "Luminosity",
+          "value": "282"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K3"
+        }
+      ],
+      "text": "Ginan"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.59"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.28"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.09"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "11772"
+        },
+        {
+          "name": "Luminosity",
+          "value": "240"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Gomeisa"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.06"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.21"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.18"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4451"
+        },
+        {
+          "name": "Luminosity",
+          "value": "47.30"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K2"
+        }
+      ],
+      "text": "Grumium"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.25"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.95"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.62"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "3863"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1021"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "M0.5"
+        }
+      ],
+      "text": "Gudja"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-4.9"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.98"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.23"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "25000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "31600"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B1"
+        }
+      ],
+      "text": "Hadar"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.18"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.66"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.18"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "-0.17"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "18660"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1450"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B3"
+        }
+      ],
+      "text": "Haedus"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.47"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.13"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.15"
+        },
+        {
+          "name": "ColourIndex(V-R)",
+          "value": "0.7"
+        },
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.62"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4553"
+        },
+        {
+          "name": "Luminosity",
+          "value": "76.2"
+        },
+        {
+          "name": "SpectralClass",
+          "value": ""
+        }
+      ],
+      "text": "Hamal"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.20"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "1.78"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "1.53"
+        },
+
+        {
+          "name": "ColourIndex(R-I)",
+          "value": "0.82"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4059"
+        },
+        {
+          "name": "Luminosity",
+          "value": "3897"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K3"
+        }
+      ],
+      "text": "Hassaleh"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "−6.52"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-1.08"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.24"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "31000"
+        },
+        {
+          "name": "Luminosity",
+          "value": "68000"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "O9"
+        }
+      ],
+      "text": "Hatysa"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "4.48"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.20"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.67"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5768"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1.398"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G2"
+        }
+      ],
+      "text": "Helvetios"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "1.64"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.141"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.114"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "8247"
+        },
+        {
+          "name": "Luminosity",
+          "value": "17.885"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "A3"
+        }
+      ],
+      "text": "Heze"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-0.62"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.181"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.088"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "12300"
+        },
+        {
+          "name": "Luminosity",
+          "value": "224"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B8"
+        }
+      ],
+      "text": "Homam"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.93"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.82"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.20"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "21150"
+        },
+        {
+          "name": "Luminosity",
+          "value": "3432"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B2"
+        }
+      ],
+      "text": "Iklil"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-3.2"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "-0.921"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "-0.235"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "20400"
+        },
+        {
+          "name": "Luminosity",
+          "value": "8100"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "B2"
+        }
+      ],
+      "text": "Imai"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "0.675"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.74"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.983"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4797"
+        },
+        {
+          "name": "Luminosity",
+          "value": "60.30"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Intercrus"
+    },
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "-1.61"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.73"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.97"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "4755"
+        },
+        {
+          "name": "Luminosity",
+          "value": "652.5"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "K0"
+        }
+      ],
+      "text": "Izar"
+    }
+  ]
+}

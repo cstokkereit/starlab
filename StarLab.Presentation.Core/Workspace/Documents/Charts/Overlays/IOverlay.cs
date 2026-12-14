@@ -1,6 +1,4 @@
-﻿using StarLab.Application.Workspace.Documents.Charts.Overlays;
-
-namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
+﻿namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
 {
     /// <summary>
     /// Represents a chart overlay.
@@ -13,13 +11,13 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
         IFont Font { get; }
 
         /// <summary>
+        /// Gets the overlay labels.
+        /// </summary>
+        IEnumerable<IOverlayLabel> Labels { get; }
+
+        /// <summary>
         /// Gets the overlay name.
         /// </summary>
         string Name { get; }
-
-        /// <summary>
-        /// Gets the overlay type.
-        /// </summary>
-        OverlayType Type { get; }
     }
 }

@@ -84,17 +84,12 @@ namespace StarLab.Application.Workspace.Documents.Charts
         /// <summary>
         /// Adds the specified overlay to the chart.
         /// </summary>
-        /// <param name="name">The overlay name.</param>
-        /// <param name="font">The overlay font.</param>
-        /// <param name="colour">The overlay colour.</param>
-        public void AddOverlay(string name, Font font, string colour)
+        /// <param name="dto">The <see cref="OverlayDTO"/> that represents the overlay.</param>
+        public void AddOverlay(OverlayDTO dto)
         {
-            if (!overlays.ContainsKey(name))
-            {
-                //throw new InvalidOperationException(ExceptionMessages.OverlayExists(name)); // TODO : Need to fix this
+            var overlay = new Overlay(dto);
 
-                overlays.Add(name, new Overlay(name, font, colour));
-            }
+            overlays.TryAdd(overlay.Name, overlay);
         }
 
         /// <summary>

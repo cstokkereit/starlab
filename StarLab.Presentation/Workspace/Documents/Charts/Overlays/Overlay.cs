@@ -14,10 +14,11 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
         public Overlay(OverlayDTO dto)
             : base(dto.Colour, dto.Visible)
         {
+            Labels = CreateLabels(dto.Labels);
+
             Font = new Font(dto.Font);
 
             Name = dto.Name;
-            Type = dto.Type;
         }
 
         /// <summary>
@@ -26,13 +27,30 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
         public IFont Font { get; }
 
         /// <summary>
+        /// Gets the overlay labels.
+        /// </summary>
+        public IEnumerable<IOverlayLabel> Labels { get; }
+
+        /// <summary>
         /// Gets the overlay name.
         /// </summary>
         public string Name { get; }
 
         /// <summary>
-        /// Gets the overlay type.
+        /// Creates the overlay labels from the specified data transfer objects.
         /// </summary>
-        public OverlayType Type { get; }
+        /// <param name="dtos">An <see cref="IEnumerable{OverlayLabelDTO}"/> containing the data required to create the labels.</param>
+        /// <returns></returns>
+        private IEnumerable<IOverlayLabel> CreateLabels(IEnumerable<OverlayLabelDTO> dtos)
+        {
+            List<IOverlayLabel> labels = new List<IOverlayLabel>();
+
+            foreach (var dto in dtos)
+            {
+                labels.Add(new OverlayLabel(dto));
+            }
+
+            return labels;
+        }
     }
 }

@@ -111,6 +111,16 @@ namespace StarLab.Shared
         }
 
         /// <summary>
+        /// Builds an EmbeddedResourceNotFound exception message for the specified embedded resource.
+        /// </summary>
+        /// <param name="resource">The name of the embedded resource.</param>
+        /// <returns>The required exception message.</returns>
+        public static string EmbeddedResourceNotFound(string resource)
+        {
+            return $"The emebedded resource {resource} could not be found.";
+        }
+
+        /// <summary>
         /// Builds a FieldAlreadyAdded exception message for the specified field.
         /// </summary>
         /// <param name="name">The name of the field.</param>
@@ -278,6 +288,16 @@ namespace StarLab.Shared
         public static string ObjectNotInitialised(Type type)
         {
             return $"The {type.Name} has not been initialised.";
+        }
+
+        /// <summary>
+        /// Builds an OverlayDataCouldNotBeLoaded exception message for the specified overlay.
+        /// </summary>
+        /// <param name="name">The name of the overlay.</param>
+        /// <returns>The required exception message.</returns>
+        public static string OverlayDataCouldNotBeLoaded(string name)
+        {
+            return $"The data for the overlay '{name}' could not be loaded.";
         }
 
         /// <summary>

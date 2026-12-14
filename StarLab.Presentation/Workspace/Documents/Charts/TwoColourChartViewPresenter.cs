@@ -1,5 +1,6 @@
 ﻿using log4net;
 using StarLab.Application.Workspace.Documents.Charts;
+using StarLab.Application.Workspace.Documents.Charts.Overlays;
 using StarLab.Shared;
 using Stratosoft.Commands;
 
@@ -50,13 +51,14 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         }
 
         /// <summary>
-        /// Releases all resources used by the <see cref="TwoColourChartViewPresenter"/> object.
+        /// Adds an overlay to the chart.
         /// </summary>
-        public override void Dispose()
+        /// <param name="dto">An <see cref="OverlayDTO"/> that specifies the content of the overlay.</param>
+        public void AddOverlay(OverlayDTO dto)
         {
-            Dispose(true);
+            throw new NotImplementedException();
 
-            GC.SuppressFinalize(this);
+            //View.AddOverlay(name, dto.X, dto.y, dto.Label);
         }
 
         /// <summary>
@@ -66,6 +68,16 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         public void ApplyChanges(ChartDTO dto)
         {
             View.UpdateChart(new Chart(dto));
+        }
+
+        /// <summary>
+        /// Releases all resources used by the <see cref="TwoColourChartViewPresenter"/> object.
+        /// </summary>
+        public override void Dispose()
+        {
+            Dispose(true);
+
+            GC.SuppressFinalize(this);
         }
 
         /// <summary>
@@ -92,6 +104,15 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         public void PlotChart(List<StarDTO> stars)
         {
             
+        }
+
+        /// <summary>
+        /// Removes an overlay from the chart.
+        /// </summary>
+        /// <param name="name">The name of the overlay.</param>
+        public void RemoveOverlay(string name)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -125,20 +146,6 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
             {
                 View.Detach();
             }
-        }
-
-        public void AddOverlay(string name, LabelledPointDTO dto)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Removes an overlay from the chart.
-        /// </summary>
-        /// <param name="name">The name of the overlay.</param>
-        public void RemoveOverlay(string name)
-        {
-            throw new NotImplementedException();
         }
     }
 }

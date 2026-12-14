@@ -73,16 +73,7 @@ namespace StarLab.UI
 
             foreach (var childConfiguration in configuration.ChildConfigurations)
             {
-                switch (childConfiguration.Name)
-                {
-                    case Constants.Chart:
-                        views.Add((IChildView)CreateInstance(childConfiguration.View, Configuration));
-                        break;
-
-                    default:
-                        views.Add((IChildView)CreateInstance(childConfiguration.View));
-                        break;
-                }
+                views.Add((IChildView)CreateInstance(childConfiguration.View));
             }
 
             return views;

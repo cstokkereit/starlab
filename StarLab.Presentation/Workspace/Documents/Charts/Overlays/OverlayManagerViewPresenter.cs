@@ -16,6 +16,8 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
 
         private readonly IChartOverlaysUseCaseService useCaseService; // A service that executes the use cases that implement the functionality.
 
+        private readonly HashSet<string> overlays = new HashSet<string>(); // A set containing the names of the loaded overlays.
+
         private IChartSettings? chart; // Represents the current state of the chart.
 
         private readonly IDocument document; // The document that contains the chart.
@@ -54,7 +56,11 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
             if (document == null) throw new InvalidOperationException(ExceptionMessages.InvalidState);
             if (chart == null) throw new InvalidOperationException(ExceptionMessages.InvalidState);
 
-            useCaseService.AddChartOverlay(document.ID, chart, name);
+            if (!overlays.Contains(name))
+            {
+                useCaseService.AddChartOverlay(document.ID, chart, name);
+                overlays.Add(name);
+            }
         }
 
         /// <summary>
@@ -114,7 +120,7 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
 
                     foreach (var overlay in SessionContext.Configuration.Overlays)
                     {
-                        View.AddOverlay(overlay, GetCaption(overlay), overlays.Contains(overlay));
+                        UpdateOverlays(overlay, overlays.Contains(overlay));
                     }
                 }
             }
@@ -138,7 +144,11 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
             if (document == null) throw new InvalidOperationException(ExceptionMessages.InvalidState);
             if (chart == null) throw new InvalidOperationException(ExceptionMessages.InvalidState);
 
-            useCaseService.RemoveChartOverlay(document.ID, chart, name);
+            if (overlays.Contains(name))
+            {
+                useCaseService.RemoveChartOverlay(document.ID, chart, name);
+                overlays.Remove(name);
+            }
         }
 
         /// <summary>
@@ -196,6 +206,25 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
             var controller = ParentController.GetController<IChartController>(new ControllerID(Constants.Chart));
 
             controller.RevertChanges();
+        }
+
+        /// <summary>
+        /// Updates the list of loaded overlays.
+        /// </summary>
+        /// <param name="overlay">The name of the overlay.</param>
+        /// <param name="loaded"><c>true</c> if the overlay is loaded; <c>false</c> otherwise.</param>
+        private void UpdateOverlays(string overlay, bool loaded)
+        {
+            View.AddOverlay(overlay, GetCaption(overlay), loaded);
+
+            if (loaded)
+            {
+                overlays.Add(overlay);
+            }
+            else
+            {
+                overlays.Remove(overlay);
+            }
         }
     }
 }

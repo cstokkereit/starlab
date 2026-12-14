@@ -13,6 +13,7 @@
         public NamedCharacters()
         {
             Add("degree", char.ConvertFromUtf32(176));
+            Add("sun", char.ConvertFromUtf32(10752));
 
             AddGreekCharacters();
         }

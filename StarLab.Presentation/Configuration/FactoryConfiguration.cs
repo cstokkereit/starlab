@@ -19,8 +19,6 @@ namespace StarLab.Presentation.Configuration
             CreateDialogViewConfigurations();
             CreateDocumentViewConfigurations();
             CreateToolViewConfigurations();
-
-            CreateOverlayConfigurations();
         }
 
         /// <summary>
@@ -109,27 +107,6 @@ namespace StarLab.Presentation.Configuration
             Add(new ViewConfiguration(ViewNames.TwoColourDiagram, ViewTypes.Document)
                 .AddChild(ViewNames.ChartSettings, SplitViewPanels.Panel1, "StarLab.UI.Workspace.Documents.Charts.ChartSettingsView, StarLab.UI", "StarLab.Presentation.Workspace.Documents.Charts.ChartSettingsViewPresenter, StarLab.Presentation")
                 .AddChild(ViewNames.Chart, SplitViewPanels.Panel2, "StarLab.UI.Workspace.Documents.Charts.ChartView, StarLab.UI", "StarLab.Presentation.Workspace.Documents.Charts.TwoColourChartViewPresenter, StarLab.Presentation"));
-        }
-
-        /// <summary>
-        /// Creates the overlay configurations and adds them to the dictionary.
-        /// </summary>
-        private void CreateOverlayConfigurations()
-        {
-            Add(new OverlayConfiguration(Constants.SunOverlay, "StarLab.UI.Workspace.Documents.Charts.Overlays.PointOverlay, StarLab.UI", string.Empty));
-
-
-
-            // Brightest stars
-            // Stellar types e.g. Wolf rayet, brown dwarf
-            // Evolutionary tracks (could prove difficult - can they be calculated?)
-            // Standard stars for spectral and magnitude classes
-
-            // Radius (R/Rsun)
-            // Mass (M/Msun)
-            // Diameter (D/Dsun
-
-            // Custom overlays - for the future
         }
 
         /// <summary>

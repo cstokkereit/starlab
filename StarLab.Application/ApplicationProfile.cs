@@ -25,7 +25,7 @@ namespace StarLab.Application
             CreateMap<Font, FontDTO>();
             CreateMap<Grid, GridDTO>();
             CreateMap<GridLines, GridLinesDTO>();
-            CreateMap<Label, LabelDTO>();
+            CreateMap<Workspace.Documents.Charts.Label, LabelDTO>();
             CreateMap<Overlay, OverlayDTO>();
             CreateMap<PlotArea, PlotAreaDTO>();
             CreateMap<Points, PointsDTO>();

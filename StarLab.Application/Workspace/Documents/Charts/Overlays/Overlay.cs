@@ -19,7 +19,6 @@
 
             Visible = dto.Visible;
             Name = dto.Name;
-            Type = dto.Type;
         }
 
         /// <summary>
@@ -52,11 +51,6 @@
         /// Gets the overlay name.
         /// </summary>
         public string Name { get; }
-
-        /// <summary>
-        /// Gets the overlay type.
-        /// </summary>
-        public OverlayType Type { get; }
 
         /// <summary>
         /// A flag indicating whether the overlay is visible.

@@ -6,10 +6,8 @@
     public interface IOverlayData
     {
         /// <summary>
-        /// Gets a <see cref="double[]"/> containing the ordered values that will be used to specify the location of points with respect to one of the coordinate axes.
+        /// Gets the label data for the overlay.
         /// </summary>
-        /// <param name="field">The name of the field that contains the data.</param>
-        /// <returns>A <see cref="double[]"/> containing the specified values.</returns>
-        double[] GetValues(string field);
+        IEnumerable<ILabelData> Labels { get; }
     }
 }

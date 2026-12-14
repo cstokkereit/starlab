@@ -29,6 +29,16 @@
         }
 
         /// <summary>
+        /// Builds an OverlayCouldNotBeAdded log entry for the specified overlay.
+        /// </summary>
+        /// <param name="name">The name of the overlay.</param>
+        /// <returns>The required log entry.</returns>
+        public static string OverlayCouldNotBeAdded(string name)
+        {
+            return $"The overalay '{name}' could not be added to the chart";
+        }
+
+        /// <summary>
         /// Builds a PresenterAttached log entry for the specified presenter.
         /// </summary>
         /// <param name="type">The presenter type name.</param>

@@ -1,4 +1,6 @@
-﻿namespace StarLab.Presentation.Workspace.Documents.Charts
+﻿using StarLab.Presentation.Workspace.Documents.Charts.Overlays;
+
+namespace StarLab.Presentation.Workspace.Documents.Charts
 {
     /// <summary>
     /// Defines the properties and methods used by an <see cref="IChartViewPresenter"/> to control the behaviour of a chart.
@@ -6,13 +8,10 @@
     public interface IChartView : IChildView
     {
         /// <summary>
-        /// Adds the specified point overlay to the chart.
+        /// Adds the overlay provided to the chart.
         /// </summary>
-        /// <param name="name">The overlay name.</param>
-        /// <param name="x">The x coordinate.</param>
-        /// <param name="y">The y coordinate.</param>
-        /// <param name="text">The label text.</param>
-        void AddOverlay(string name, double x, double y, string text);
+        /// <param name="overlay">The overlay to add.</param>
+        void AddOverlay(IOverlay overlay);
 
         /// <summary>
         /// Removes the specified overlay from the chart.
@@ -30,7 +29,7 @@
         /// <summary>
         /// Updates the chart following a change to the chart configuration.
         /// </summary>
-        /// <param name="config">The chart configuration.</param>
+        /// <param name="config">The new chart configuration.</param>
         void UpdateChart(IChart config);
     }
 }

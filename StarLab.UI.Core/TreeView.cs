@@ -18,7 +18,7 @@
                 Win32Api.SetWindowTheme(Handle, Win32Api.ExplorerTheme, null);
             }
         }
-
+        
         /// <summary>
         /// Event handler for the <see cref="Control.OnMouseDown"/> event.
         /// </summary>

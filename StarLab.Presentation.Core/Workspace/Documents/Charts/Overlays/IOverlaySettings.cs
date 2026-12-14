@@ -11,10 +11,5 @@ namespace StarLab.Presentation.Workspace.Documents.Charts.Overlays
         /// Gets the overlay name.
         /// </summary>
         string Name { get; }
-
-        /// <summary>
-        /// Gets the overlay type.
-        /// </summary>
-        OverlayType Type { get; }
     }
 }

@@ -85,40 +85,45 @@ namespace StarLab.Application.Workspace.Documents.Charts
 
             if (log.IsDebugEnabled) log.Debug(LogEntries.QueryPerformance(query.ToString(), rows, GetElapsedTime()));
 
-            AddOverlays(args.Chart);
+            foreach (var overlay in args.Chart.Overlays)
+            {
+                AddOverlay(args.Chart, overlay);
+            }
 
             OutputPort.PlotChart(dto);
         }
 
-
-        private void AddOverlays(ChartDTO chart)
+        /// <summary>
+        /// Adds an overlay to a chart.
+        /// </summary>
+        /// <param name="chart">A <see cref="ChartDTO"/> that provides the details of the chart to which the overlay is being added.</param>
+        /// <param name="overlay">An <see cref="Overlay"/> that provides the details of the overlay being added.</param>
+        private void AddOverlay(ChartDTO chart, OverlayDTO overlay)
         {
-            foreach (var overlay in chart.Overlays)
+            var data = overlayData.GetOverlayData(overlay.Name);
+
+            var dtos = new List<OverlayLabelDTO>();
+
+            foreach (var label in data.Labels)
             {
-                switch (overlay.Type)
+                try
                 {
-                    case OverlayType.Point:
-                        AddPointOverlay(chart, overlay.Name);
-                        break;
-
-
-
+                    dtos.Add(new OverlayLabelDTO
+                    {
+                        X = label.Point.GetCoordinate(chart.X1.Data),
+                        Y = label.Point.GetCoordinate(chart.Y1.Data),
+                        Text = label.Text
+                    });
+                }
+                catch (KeyNotFoundException)
+                {
+                    // Do Nothing
                 }
             }
-        }
 
-        private void AddPointOverlay(ChartDTO chart, string name)
-        {
-            var data = overlayData.GetPointOverlayData();
+            overlay.Labels = dtos;
 
-            var point = new LabelledPointDTO
-            {
-                X = data.GetCoordinate(chart.X1.Data),
-                y = data.GetCoordinate(chart.Y1.Data),
-                Label = data.Label
-            };
-
-            OutputPort.AddOverlay(name, point);
+            OutputPort.AddOverlay(overlay);
         }
     }
 }

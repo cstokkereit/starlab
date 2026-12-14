@@ -31,7 +31,5 @@
         public readonly int FontSize;
 
         public readonly string Overlay;
-
-        
     }
 }

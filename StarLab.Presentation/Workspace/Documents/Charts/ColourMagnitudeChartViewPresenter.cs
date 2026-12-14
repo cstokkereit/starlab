@@ -1,5 +1,7 @@
 ﻿using log4net;
 using StarLab.Application.Workspace.Documents.Charts;
+using StarLab.Application.Workspace.Documents.Charts.Overlays;
+using StarLab.Presentation.Workspace.Documents.Charts.Overlays;
 using StarLab.Shared;
 using Stratosoft.Commands;
 
@@ -63,9 +65,11 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
             // Select points
             // Add magnitude class overlay
             // Add variable star overlays
+            // Add mass and radius overlays 
             // Select data for each axis (B-V, U-I, Spectral Class, Teff, Luminosity) - enforce that this is a temp/luminosity not a 2 colour diagram
             // Table of data (B-V, U-I, Spectral Class, Teff, Luminosity) available to the chart - should not add other fields. So may include parallax/distance apparent magnitude.
             // Filter for data used to make the table and variable types.
+            // Keep track of scale limits so that they can be restored after adding an overlay
         }
 
         /// <summary>
@@ -79,11 +83,10 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         /// <summary>
         /// Adds an overlay to the chart.
         /// </summary>
-        /// <param name="name">The name of the overlay.</param>
-        /// <param name="dto">A <see cref="LabelledPointDTO"/> that contains the overlay data.</param>
-        public void AddOverlay(string name, LabelledPointDTO dto)
+        /// <param name="dto">An <see cref="OverlayDTO"/> that specifies the content of the overlay.</param>
+        public void AddOverlay(OverlayDTO dto)
         {
-            View.AddOverlay(name, dto.X, dto.y, dto.Label);
+            View.AddOverlay(new Overlay(dto));
         }
 
         /// <summary>

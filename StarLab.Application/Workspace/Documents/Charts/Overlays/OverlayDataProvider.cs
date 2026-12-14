@@ -1,8 +1,6 @@
-﻿using StarLab.Application.Data;
-using StarLab.Application.Data.Import;
-using StarLab.Domain.Core;
-using StarLab.Domain.Data;
-using StarLab.Shared.Properties;
+﻿using StarLab.Shared;
+using System.Reflection;
+using System.Text.Json;
 
 namespace StarLab.Application.Workspace.Documents.Charts.Overlays
 {
@@ -11,80 +9,88 @@ namespace StarLab.Application.Workspace.Documents.Charts.Overlays
     /// </summary>
     public class OverlayDataProvider : IOverlayDataProvider
     {
-        private readonly Dictionary<string, IOverlayData> dataByOverlay = new Dictionary<string, IOverlayData>(); //
-
-        private ILabelledPoint? sun;
-
-        private readonly IFileImportProvider provider; //
-
-        /// <summary>
-        /// Initialises a new instance of the <see cref="OverlayDataProvider"/> class.
-        /// </summary>
-        /// <param name="provider"></param>
-        public OverlayDataProvider(IFileImportProvider provider)
-        {
-            this.provider = provider ?? throw new ArgumentNullException(nameof(provider));
-
-            //var sunSymbol = "\u2A00";
-
-            
-            
-        }
+        private readonly Dictionary<string, IOverlayData> data = new Dictionary<string, IOverlayData>(); // A dictionary containing the cached overlay data indexed by overlay name.
 
         /// <summary>
         /// Gets the data for the specified overlay.
         /// </summary>
-        /// <param name="filename">The name of the file containing the overlay data.</param>param>
-        /// <returns>An <see cref="IMagnitudeClassesOverlayData"/> that contains the overlay data.</returns>
-        public IMagnitudeClassesOverlayData GetMagnitudeClassesOverlayData()
+        /// <param name="name">The name of the overlay.</param>param>
+        /// <returns>An <see cref="IOverlayData"/> that contains the overlay data.</returns>
+        public IOverlayData GetOverlayData(string name)
         {
-            return new MagnitudeClassesOverlayData();
-        }
-
-        /// <summary>
-        /// Gets the data for the specified overlay.
-        /// </summary>
-        /// <param name="filename">The name of the file containing the overlay data.</param>param>
-        /// <returns>An <see cref="ILabelledPointsOverlayData"/> that contains the overlay data.</returns>
-        public ILabelledPointsOverlayData GetMultiplePointsOverlayData(string filename)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets the data for the specified overlay.
-        /// </summary>
-        /// <returns>An <see cref="ILabelledPoint"/> that contains the data for the sun.</returns>
-        public ILabelledPoint GetPointOverlayData()
-        {
-            if (sun == null)
+            if (!data.TryGetValue(name, out IOverlayData? overlayData))
             {
-                var point = new LabelledPoint(Resources.Sun);
-
-                point.SetCoordinate(StellarParameters.AbsoluteMagnitude, 4.83);
-                point.SetCoordinate(StellarParameters.Luminosity, 1); // TODO : This is L/Lsun
-                point.SetCoordinate(StellarParameters.EffectiveTemperature, 5778);
-                point.SetCoordinate(StellarParameters.ColourIndex("B", "V"), 0.626);
-                point.SetCoordinate(StellarParameters.SpectralClass, SpectralClasses.ToDouble("G5"));
-
-                sun = point;
+                overlayData = LoadData(name);
+                data.Add(name, overlayData);
             }
-            
-            return sun;
+
+            return overlayData;
         }
 
         /// <summary>
-        /// Loads the data required to generate the named stars overlay from the data source.
+        /// Loads the data for the specified overlay.
         /// </summary>
-        private void LoadNamedStars()
+        /// <param name="name">The name of the overlay.</param>
+        /// <returns>An <see cref="IOverlayData"/> that contains the overlay data.</returns>
+        /// <exception cref="Exception"></exception>
+        private static IOverlayData LoadData(string name)
         {
-            var definition = provider.CreateImportDefinitionBuilder(",")
-                .AddField(0, "Name", DataTypes.Text)
-                .AddField(1, "AbsoluteMagnitude", DataTypes.Decimal)
-                .AddField(2, "ColourIndex(B-V)", DataTypes.Decimal)
-                .Build();
+            var json = GetEmbeddedResource(name);
 
-            provider.ImportData("", definition);
+            JsonOverlay? overlay = JsonSerializer.Deserialize<JsonOverlay>(json);
+
+            if (overlay != null)
+            {
+                OverlayData overlayData = new OverlayData();
+
+                if (overlay.Labels != null && overlay.Labels.Count != 0)
+                {
+                    overlayData.SetData(LoadLabelData(overlay.Labels));
+                }
+
+                // TODO : Do the same for lines, curves and shapes
+
+                return overlayData;
+            }
+
+            throw new Exception(ExceptionMessages.OverlayDataCouldNotBeLoaded(name));
+        }
+
+        /// <summary>
+        /// Loads the data contained within an embedded resource file.
+        /// </summary>
+        /// <param name="resource">The name of the embedded resource.</param>
+        /// <returns>A string representation of the data in the embedded resource file.</returns>
+        /// <exception cref="Exception"></exception>
+        private static string GetEmbeddedResource(string resource)
+        {
+            var assembly = Assembly.GetExecutingAssembly();
+
+            using Stream? stream = assembly.GetManifestResourceStream($"StarLab.Application.Resources.{resource}.json") ?? throw new Exception(ExceptionMessages.EmbeddedResourceNotFound(resource));
+
+            using StreamReader reader = new StreamReader(stream);
+
+            return reader.ReadToEnd();
+        }
+
+        /// <summary>
+        /// Loads the label data.
+        /// </summary>
+        /// <param name="jsonLabels">An <see cref="IEnumerable{JsonLabel}"/> containing the deserialized JSON data.</param>
+        /// <returns>An <see cref="IEnumerable{ILabelData}"/> containing the label data.</returns>
+        private static IEnumerable<ILabelData> LoadLabelData(IEnumerable<JsonLabel> jsonLabels)
+        {
+            var labels = new List<ILabelData>();
+
+            foreach (var jsonLabel in jsonLabels)
+            {
+                if (!string.IsNullOrEmpty(jsonLabel.Text) && jsonLabel.Coordinates != null)
+                {
+                    labels.Add(new LabelData(jsonLabel.Coordinates, jsonLabel.Text));
+                }
+            }
+
+            return labels;
         }
     }
 }

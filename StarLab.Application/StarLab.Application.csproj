@@ -9,7 +9,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <None Remove="Resources\NamedStarsOverlay.json" />
+    <None Remove="Resources\SunOverlay.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\NamedStarsOverlay.json" />
+    <EmbeddedResource Include="Resources\SunOverlay.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Workspace\Documents\Charts\Overlays\PointData.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
     <PackageReference Include="log4net" Version="3.3.1" />
   </ItemGroup>
 
@@ -17,10 +31,6 @@
     <ProjectReference Include="..\StarLab.Application.Core\StarLab.Application.Core.csproj" />
     <ProjectReference Include="..\StarLab.Shared.Resources\StarLab.Shared.Resources.csproj" />
     <ProjectReference Include="..\Stratosoft.Commands\Stratosoft.Commands.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Resources\" />
   </ItemGroup>
 
 </Project>

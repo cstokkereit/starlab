@@ -1,8 +1,4 @@
-﻿using StarLab.Data.Import;
-using StarLab.Domain.Data;
-using StarLab.Presentation.Workspace.Documents;
-
-namespace StarLab.Application.Workspace.Documents.Charts.Overlays
+﻿namespace StarLab.Application.Workspace.Documents.Charts.Overlays
 {
     /// <summary>
     /// A class for performing unit tests on the <see cref="OverlayDataProvider"/> class.
@@ -15,9 +11,9 @@ namespace StarLab.Application.Workspace.Documents.Charts.Overlays
         [Test]
         public void TestConstruction()
         {
-            //var provider = new OverlayDataProvider();
+            var provider = new OverlayDataProvider();
 
-            //Assert.That(provider, Is.Not.Null);
+            Assert.That(provider, Is.Not.Null);
         }
 
         /// <summary>
@@ -26,54 +22,43 @@ namespace StarLab.Application.Workspace.Documents.Charts.Overlays
         [Test]
         public void TestGetNamedStarsOverlayData()
         {
-            //var provider = new OverlayDataProvider();
+            var provider = new OverlayDataProvider();
 
-            //var data = provider.GetNamedStarsOverlayData();
+            var data = provider.GetOverlayData("NamedStarsOverlay");
 
-            //Assert.That(data, Is.Not.Null);
+            Assert.That(data, Is.Not.Null);
 
-            //var names = data.Labels;
+            Assert.That(data.Labels, Is.Not.Null);
 
-            //Assert.That(names.Length, Is.EqualTo(1));
-            //Assert.That(names[0], Is.EqualTo("Achernar"));
-            //Assert.That(names[1], Is.EqualTo("Aldebaran"));
-            //Assert.That(names[2], Is.EqualTo("Altair"));
-            //Assert.That(names[3], Is.EqualTo("Antares"));
-            //Assert.That(names[4], Is.EqualTo("Arcturus"));
-            //Assert.That(names[5], Is.EqualTo("Betelgeuse"));
-            //Assert.That(names[6], Is.EqualTo("Canopus"));
-            //Assert.That(names[7], Is.EqualTo("Capella"));
-            //Assert.That(names[8], Is.EqualTo("Deneb"));
-            //Assert.That(names[9], Is.EqualTo("Fomalhaut"));
-            //Assert.That(names[10], Is.EqualTo("Hadar"));
-            //Assert.That(names[11], Is.EqualTo("Pollux"));
-            //Assert.That(names[12], Is.EqualTo("Regulus"));
-            //Assert.That(names[13], Is.EqualTo("Rigel"));
-            //Assert.That(names[14], Is.EqualTo("Sirius"));
-            //Assert.That(names[15], Is.EqualTo("Spica"));
-            //Assert.That(names[16], Is.EqualTo("Vega"));
+            var labels = new List<ILabelData>(data.Labels);
 
-            //var mv = data.GetValues("AbsoluteMagnitude");
+            Assert.That(labels, Has.Count.EqualTo(159));
 
-            //Assert.That(mv.Length, Is.EqualTo(1));
+            var first = labels[0];
 
-            //Assert.That(mv[0], Is.EqualTo(-2.3));
-            //Assert.That(mv[1], Is.EqualTo(-0.7));
-            //Assert.That(mv[2], Is.EqualTo(2.2));
-            //Assert.That(mv[3], Is.EqualTo(-5.1));
-            //Assert.That(mv[4], Is.EqualTo(-0.3));
-            //Assert.That(mv[5], Is.EqualTo(-5.6));
-            //Assert.That(mv[6], Is.EqualTo(-3.1));
-            //Assert.That(mv[7], Is.EqualTo(-0.6));
-            //Assert.That(mv[8], Is.EqualTo(-7.1));
-            //Assert.That(mv[9], Is.EqualTo(2.0));
-            //Assert.That(mv[10], Is.EqualTo(-5.2));
-            //Assert.That(mv[11], Is.EqualTo(1.0));
-            //Assert.That(mv[12], Is.EqualTo(-0.7));
-            //Assert.That(mv[13], Is.EqualTo(-7.1));
-            //Assert.That(mv[14], Is.EqualTo(1.4));
-            //Assert.That(mv[15], Is.EqualTo(-3.3));
-            //Assert.That(mv[16], Is.EqualTo(0.5));
+            Assert.That(first.Text, Is.EqualTo("Acamar"));
+
+            Assert.That(first.Point, Is.Not.Null);
+
+            Assert.That(first.Point.GetCoordinate("EffectiveTemperature"), Is.EqualTo(7600));
+            Assert.That(first.Point.GetCoordinate("AbsoluteMagnitude"), Is.EqualTo(-0.59));
+            Assert.That(first.Point.GetCoordinate("ColourIndex(B-V)"), Is.EqualTo(0.128));
+            Assert.That(first.Point.GetCoordinate("ColourIndex(U-B)"), Is.EqualTo(0.14));
+            Assert.That(first.Point.GetCoordinate("SpectralClass"), Is.EqualTo(23));
+            Assert.That(first.Point.GetCoordinate("Luminosity"), Is.EqualTo(56));
+
+            var last = labels[156];
+
+            Assert.That(last.Text, Is.EqualTo("Zubeneschamali"));
+
+            Assert.That(last.Point, Is.Not.Null);
+
+            Assert.That(last.Point.GetCoordinate("EffectiveTemperature"), Is.EqualTo(11900));
+            Assert.That(last.Point.GetCoordinate("AbsoluteMagnitude"), Is.EqualTo(-1.16));
+            Assert.That(last.Point.GetCoordinate("ColourIndex(B-V)"), Is.EqualTo(-0.106));
+            Assert.That(last.Point.GetCoordinate("ColourIndex(U-B)"), Is.EqualTo(-0.359));
+            Assert.That(last.Point.GetCoordinate("SpectralClass"), Is.EqualTo(18));
+            Assert.That(last.Point.GetCoordinate("Luminosity"), Is.EqualTo(413));
         }
 
         /// <summary>
@@ -95,33 +80,32 @@ namespace StarLab.Application.Workspace.Documents.Charts.Overlays
         [Test]
         public void TestGetSunOverlayData()
         {
-            var provider = new OverlayDataProvider(new FileImportProvider());
+            var provider = new OverlayDataProvider();
 
-            var data = provider.GetSunOverlayData();
+            var data = provider.GetOverlayData("SunOverlay");
 
-            Assert.That(data.Labels.Count, Is.EqualTo(1));
+            Assert.That(data, Is.Not.Null);
 
-            Assert.That(data.Labels[0], Is.EqualTo("Sun"));
+            Assert.That(data.Labels, Is.Not.Null);
 
-            var absoluteMagnitudes = data.GetValues(StellarParameters.AbsoluteMagnitude);
-            Assert.That(absoluteMagnitudes.Count, Is.EqualTo(1));
-            Assert.That(absoluteMagnitudes[0], Is.EqualTo(4.83));
+            var labels = new List<ILabelData>(data.Labels);
 
-            var colourIndices = data.GetValues(StellarParameters.ColourIndex("B", "V"));
-            Assert.That(colourIndices.Count, Is.EqualTo(1));
-            Assert.That(colourIndices[0], Is.EqualTo(0.626));
+            Assert.That(labels, Has.Count.EqualTo(1));
 
-            var effectiveTemperature = data.GetValues(StellarParameters.EffectiveTemperature);
-            Assert.That(effectiveTemperature.Count, Is.EqualTo(1));
-            Assert.That(effectiveTemperature[0], Is.EqualTo(5778));
+            var label = labels[0];
 
-            var luminosities = data.GetValues(StellarParameters.Luminosity);
-            Assert.That(luminosities.Count, Is.EqualTo(1));
-            Assert.That(luminosities[0], Is.EqualTo(1));
+            Assert.That(label.Text, Is.EqualTo("Sun"));
 
-            var spectralClasses = data.GetValues(StellarParameters.SpectralClass);
-            Assert.That(spectralClasses.Count, Is.EqualTo(1));
-            Assert.That(spectralClasses[0], Is.EqualTo(45));
+            var point = label.Point;
+
+            Assert.That(point, Is.Not.Null);
+
+            Assert.That(point.GetCoordinate("EffectiveTemperature"), Is.EqualTo(5778));
+            Assert.That(point.GetCoordinate("AbsoluteMagnitude"), Is.EqualTo(4.83));
+            Assert.That(point.GetCoordinate("ColourIndex(B-V)"), Is.EqualTo(0.626));
+            Assert.That(point.GetCoordinate("ColourIndex(U-B)"), Is.EqualTo(0.15));
+            Assert.That(point.GetCoordinate("SpectralClass"), Is.EqualTo(45));
+            Assert.That(point.GetCoordinate("Luminosity"), Is.EqualTo(1));
         }
     }
 }

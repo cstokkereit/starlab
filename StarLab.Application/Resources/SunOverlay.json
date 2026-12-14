@@ -1,0 +1,33 @@
+{
+  "labels": [
+    {
+      "coordinates": [
+        {
+          "name": "AbsoluteMagnitude",
+          "value": "4.83"
+        },
+        {
+          "name": "ColourIndex(U-B)",
+          "value": "0.15"
+        },
+        {
+          "name": "ColourIndex(B-V)",
+          "value": "0.626"
+        },
+        {
+          "name": "EffectiveTemperature",
+          "value": "5778"
+        },
+        {
+          "name": "Luminosity",
+          "value": "1"
+        },
+        {
+          "name": "SpectralClass",
+          "value": "G5"
+        }
+      ],
+      "text": "Sun"
+    }
+  ]
+}

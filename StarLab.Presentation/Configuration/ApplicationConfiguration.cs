@@ -1,4 +1,5 @@
 ﻿using StarLab.Presentation.Workspace.Documents;
+using System.Reflection;
 
 namespace StarLab.Presentation.Configuration
 {
@@ -7,6 +8,10 @@ namespace StarLab.Presentation.Configuration
     /// </summary>
     public class ApplicationConfiguration : IApplicationConfiguration
     {
+        private const string ASSEMBLY = "StarLab.Application";
+
+        private const string OVERLAY = "Overlay.json";
+
         private readonly List<IDocumentDefinition> documentDefinitions = new List<IDocumentDefinition>(); // A list containing the available document definitions.
 
         private readonly List<string> overlays = new List<string>(); // A list containing the names of the available chart overlays.
@@ -14,12 +19,10 @@ namespace StarLab.Presentation.Configuration
         /// <summary>
         /// Initialises a new instance of the <see cref="ApplicationConfiguration"/> class.
         /// </summary>
-        /// <param name="configuration">An <see cref="IFactoryConfiguration"/> that includes the names of the available overlays.</param>
-        public ApplicationConfiguration(IFactoryConfiguration configuration)
+        public ApplicationConfiguration()
         {
-            overlays.AddRange(configuration.Overlays);
-
             LoadDocumentTypes();
+            LoadOverlays();
         }
 
         /// <summary>
@@ -43,6 +46,23 @@ namespace StarLab.Presentation.Configuration
             documentDefinitions.Add(new DocumentDefinition("PhotometricDataTable", "Photometric Data Table", "", DocumentTypes.Table, "Table32X32", "Table"));
             documentDefinitions.Add(new DocumentDefinition("SpectroscopicDataTable", "Spectroscopic Data Table", "", DocumentTypes.Table, "Table32X32", "Table"));
             documentDefinitions.Add(new DocumentDefinition("CustomTable", "Custom Table", "", DocumentTypes.Table, "Table32X32", "Table"));
+        }
+
+        /// <summary>
+        /// Loads the names of the available chart overlays.
+        /// </summary>
+        private void LoadOverlays()
+        {
+            var assembly = Assembly.Load(ASSEMBLY);
+
+            foreach (var resource in assembly.GetManifestResourceNames())
+            {
+                if (resource.EndsWith(OVERLAY))
+                {
+                    var parts = resource.Split('.');
+                    overlays.Add(parts[3]);
+                }
+            }
         }
     }
 }

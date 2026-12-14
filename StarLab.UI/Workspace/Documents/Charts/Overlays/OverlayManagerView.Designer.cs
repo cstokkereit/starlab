@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             labelDescription = new Label();
             buttonOK = new Button();
             buttonCancel = new Button();
@@ -75,6 +76,7 @@
             listOverlays.TabIndex = 6;
             listOverlays.UseCompatibleStateImageBehavior = false;
             listOverlays.View = View.List;
+            listOverlays.ItemChecked += OnItemChecked;
             // 
             // label1
             // 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Workspace xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ActiveDocument="6E82FF05-3C75-4A59-95D3-AF176EF2571E">
+<Workspace xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ActiveDocument="FB97BA9C-7B51-43F9-9025-ED54A90DB990">
   <Projects>
     <Project expanded="true" name="Henry Draper Catalog">
       <Database host="localhost" port="27017" name="local" />
@@ -7,6 +7,14 @@
         <Document id="FB97BA9C-7B51-43F9-9025-ED54A90DB990" name="HR-Diagram 1" path="Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" type="Chart" view="ColourMagnitudeDiagram">
           <Chart backColour="Black" foreColour="Green">
             <Font bold="false" family="Segoe UI" italic="false" size="16" underline="false" />
+            <Overlays>
+              <Overlay colour="Yellow" name="SunOverlay" visible="true">
+                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
+              </Overlay>
+              <Overlay colour="Yellow" name="NamedStarsOverlay" visible="true">
+                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
+              </Overlay>
+            </Overlays>
             <PlotArea backColour="Black" foreColour="Green">
               <Grid colour="Green" visible="true">
                 <MajorGridLines colour="Green" opacity="0.3" visible="true" />
@@ -65,16 +73,16 @@
                 </TickLabels>
               </Scale>
             </Y2>
-            <Overlays>
-              <Overlay name="SunOverlay" type="Point" colour="Yellow" visible="true">
-                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
-              </Overlay>
-            </Overlays>
           </Chart>
         </Document>
         <Document id="E24FA5BD-FB27-41C9-AED1-25B837A6C152" name="HR-Diagram 2" path="Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" type="Chart" view="ColourMagnitudeDiagram">
           <Chart backColour="Black" foreColour="Green">
             <Font bold="false" family="Segoe UI" italic="false" size="16" underline="false" />
+            <Overlays>
+              <Overlay colour="Yellow" name="SunOverlay" visible="true">
+                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
+              </Overlay>
+            </Overlays>
             <PlotArea backColour="Black" foreColour="Green">
               <Grid colour="Green" visible="true">
                 <MajorGridLines colour="Green" opacity="0.3" visible="true" />
@@ -133,16 +141,16 @@
                 </TickLabels>
               </Scale>
             </Y2>
-            <Overlays>
-              <Overlay name="SunOverlay" type="Point" colour="Yellow" visible="true">
-                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
-              </Overlay>
-            </Overlays>
           </Chart>
         </Document>
         <Document id="6E82FF05-3C75-4A59-95D3-AF176EF2571E" name="HR-Diagram 3" path="Workspace/Henry Draper Catalog/Charts/HRDiagrams/HRDiagrams" type="Chart" view="ColourMagnitudeDiagram">
           <Chart backColour="Black" foreColour="Green">
             <Font bold="false" family="Segoe UI" italic="false" size="16" underline="false" />
+            <Overlays>
+              <Overlay colour="Yellow" name="SunOverlay" visible="true">
+                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
+              </Overlay>
+            </Overlays>
             <PlotArea backColour="Black" foreColour="Green">
               <Grid colour="Green" visible="false">
                 <MajorGridLines colour="Green" opacity="0.2" visible="false" />
@@ -201,11 +209,6 @@
                 </TickLabels>
               </Scale>
             </Y2>
-            <Overlays>
-              <Overlay name="SunOverlay" type="Point" colour="Yellow" visible="true">
-                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
-              </Overlay>
-            </Overlays>
           </Chart>
         </Document>
       </Documents>
@@ -225,6 +228,11 @@
         <Document id="577CB05B-C02F-499C-BC36-DEB47AFF9029" name="HR-Diagram 1" path="Workspace/Yale Bright Star Catalog/Charts/HRDiagrams" type="Chart" view="ColourMagnitudeDiagram">
           <Chart backColour="Black" foreColour="Green">
             <Font bold="false" family="Segoe UI" italic="false" size="16" underline="false" />
+            <Overlays>
+              <Overlay colour="Yellow" name="SunOverlay" visible="true">
+                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
+              </Overlay>
+            </Overlays>
             <PlotArea backColour="Black" foreColour="Green">
               <Grid colour="Green" visible="true">
                 <MajorGridLines colour="Green" opacity="0.3" visible="true" />
@@ -283,16 +291,16 @@
                 </TickLabels>
               </Scale>
             </Y2>
-            <Overlays>
-              <Overlay name="SunOverlay" type="Point" colour="Yellow" visible="true">
-                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
-              </Overlay>
-            </Overlays>
           </Chart>
         </Document>
         <Document id="F7F6EC62-39D9-411E-AB6A-AF547DCA8DC5" name="HR-Diagram 2" path="Workspace/Yale Bright Star Catalog/Charts/HRDiagrams" type="Chart" view="ColourMagnitudeDiagram">
           <Chart backColour="Black" foreColour="Green">
             <Font bold="false" family="Segoe UI" italic="false" size="16" underline="false" />
+            <Overlays>
+              <Overlay colour="Yellow" name="SunOverlay" visible="true">
+                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
+              </Overlay>
+            </Overlays>
             <PlotArea backColour="Black" foreColour="Green">
               <Grid colour="Green" visible="true">
                 <MajorGridLines colour="Green" opacity="0.3" visible="true" />
@@ -351,16 +359,16 @@
                 </TickLabels>
               </Scale>
             </Y2>
-            <Overlays>
-              <Overlay name="SunOverlay" type="Point" colour="Yellow" visible="true">
-                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
-              </Overlay>
-            </Overlays>
           </Chart>
         </Document>
         <Document id="C46D67B8-78B6-4D34-9527-3F479131F5F3" name="HR-Diagram 3" path="Workspace/Yale Bright Star Catalog/Charts/HRDiagrams" type="Chart" view="ColourMagnitudeDiagram">
           <Chart backColour="Black" foreColour="Green">
             <Font bold="false" family="Segoe UI" italic="false" size="16" underline="false" />
+            <Overlays>
+              <Overlay colour="Yellow" name="SunOverlay" visible="true">
+                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
+              </Overlay>
+            </Overlays>
             <PlotArea backColour="Black" foreColour="Green">
               <Grid colour="Green" visible="false">
                 <MajorGridLines colour="Green" opacity="0.2" visible="false" />
@@ -419,11 +427,6 @@
                 </TickLabels>
               </Scale>
             </Y2>
-            <Overlays>
-              <Overlay name="SunOverlay" type="Point" colour="Yellow" visible="true">
-                <Font bold="false" family="Segoe UI" italic="false" size="12" underline="false" />
-              </Overlay>
-            </Overlays>
           </Chart>
         </Document>
       </Documents>
@@ -456,7 +459,7 @@
         <Content ID="0" RefID="0" />
       </Contents>
     </Pane>
-    <Pane ID="1" DockState="Document" ActiveContent="3">
+    <Pane ID="1" DockState="Document" ActiveContent="1">
       <Contents Count="6">
         <Content ID="0" RefID="1" />
         <Content ID="1" RefID="2" />

@@ -38,8 +38,6 @@ namespace StarLab.UI.Workspace.Documents.Charts.Overlays
 
             overlay.Checked = shown;
             overlay.Tag = name;
-
-            listOverlays.ItemChecked += OnItemChecked;
         }
 
         /// <summary>

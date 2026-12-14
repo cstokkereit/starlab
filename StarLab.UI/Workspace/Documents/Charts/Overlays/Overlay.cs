@@ -1,13 +1,16 @@
-﻿using StarLab.Presentation;
-using ScottPlot;
+﻿using ScottPlot;
+using ScottPlot.Plottables;
+using StarLab.Presentation.Workspace.Documents.Charts.Overlays;
 
 namespace StarLab.UI.Workspace.Documents.Charts.Overlays
 {
     /// <summary>
-    /// The base class for all chart overlays.
+    /// Plots the elements that comrise an overlay on the chart.
     /// </summary>
-    internal abstract class Overlay
+    internal class Overlay : IDisposable
     {
+        private readonly List<IPlottable> plottables = new List<IPlottable>(); // A list containing the plottable elements.
+
         private readonly Plot plot; // The plot that displays the overlay.
 
         private bool visible; // A flag that indicates whether the overlay is visable.
@@ -16,37 +19,35 @@ namespace StarLab.UI.Workspace.Documents.Charts.Overlays
 
         private Font font; // The overlay font.
 
-        private bool enabled; // A flag that determines whether the overlay is enabled.
-
         /// <summary>
         /// Initialises a new instance of the <see cref="Overlay"> class.
         /// </summary>
         /// <param name="plot">The <see cref="Plot"/> that displays the overlay.</param>
-        /// <param name="name">The overlay name.</param>
-        public Overlay(Plot plot, string name)
+        /// 
+        public Overlay(Plot plot, IOverlay overlay)
         {
+            ArgumentNullException.ThrowIfNull(overlay, nameof(overlay));
+
             this.plot = plot ?? throw new ArgumentNullException(nameof(plot));
 
-            colour = ScottPlot.Color.FromColor(System.Drawing.Color.FromName(Constants.DefaultForeColour));
+            colour = ScottPlot.Color.FromColor(System.Drawing.Color.FromName(overlay.Colour));
 
-            font = new Font(Constants.DefaultFontFamily, Constants.DefaultFontSize);
+            font = new Font(overlay.Font.Family, overlay.Font.Size);
 
-            visible = true;
+            visible = overlay.Visible;
 
-            UpdateElements();
+            CreateLabels(overlay.Labels);
 
-            Enabled = true;
-
-            Name = name;
+            Name = overlay.Name;
         }
 
         /// <summary>
         /// Gets or sets the overlay colour.
         /// </summary>
-        public ScottPlot.Color Colour 
+        public ScottPlot.Color Colour
         {
             get => colour;
-            
+
             set
             {
                 colour = value;
@@ -55,30 +56,12 @@ namespace StarLab.UI.Workspace.Documents.Charts.Overlays
         }
 
         /// <summary>
-        /// Gets or sets the enabled status.
-        /// </summary>
-        public bool Enabled 
-        {
-            get => enabled;
-            
-            set
-            {
-                enabled = value;
-
-                if (!enabled)
-                {
-                    Clear(plot);
-                }
-            }
-        }
-
-        /// <summary>
         /// Gets or sets the overlay font.
         /// </summary>
-        public Font Font 
+        public Font Font
         {
             get => font;
-            
+
             set
             {
                 font = value;
@@ -94,7 +77,7 @@ namespace StarLab.UI.Workspace.Documents.Charts.Overlays
         /// <summary>
         /// Gets or sets a flag indicating that the overlay is visible.
         /// </summary>
-        public bool Visible 
+        public bool Visible
         {
             get => visible;
 
@@ -106,31 +89,108 @@ namespace StarLab.UI.Workspace.Documents.Charts.Overlays
         }
 
         /// <summary>
-        /// Renders the overlay.
+        /// Releases all resources used by the <see cref="Overlay"/> object.
         /// </summary>
-        public void Render()
+        public void Dispose()
         {
-            if (Enabled && Visible)
+            Dispose(true);
+
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        /// Refreshes the chart overlay.
+        /// </summary>
+        public void Refresh()
+        {
+            if (visible)
             {
-                Render(plot);
+                foreach (var plottable in plottables)
+                {
+                    plot.Add.Plottable(plottable);
+                }
+            }
+            else
+            {
+                foreach (var plottable in plottables)
+                {
+                    plot.Remove(plottable);
+                }
             }
         }
 
         /// <summary>
-        /// Removes the elements that compose the overlay from the chart.
+        /// Releases any resources used by the <see cref="Overlay"/> object.
         /// </summary>
-        /// <param name="plot">The plot that displays the overlay.</param>
-        protected abstract void Clear(Plot plot);
+        /// <param name="disposing">true if managed resources can be disposed of; <c>false</c>.</param>
+        protected void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                foreach (var plottable in plottables)
+                {
+                    plot.Remove(plottable);
+                }
+
+                plottables.Clear();
+            }
+        }
 
         /// <summary>
-        /// Renders the overlay on the specified plot.
+        /// Creates the label elements and adds them to the list of plottable elements.
         /// </summary>
-        /// <param name="plot">The plot that displays the overlay.</param>
-        protected abstract void Render(Plot plot);
+        /// <param name="labels">An <see cref="IEnumerable{IOverlayLabel}"/> that defines the location and format of the labels.</param>
+        private void CreateLabels(IEnumerable<IOverlayLabel> labels)
+        {
+            var coordinates = new List<Coordinates>();
+
+            foreach (var label in labels)
+            {
+                var coords = new Coordinates(label.X, label.Y);
+
+                coordinates.Add(coords);
+
+                var text = plot.Add.Text(label.Text, coords);
+
+                text.LabelFontColor = colour;
+                text.LabelFontName = font.Name;
+                text.LabelFontSize = font.Size;
+                text.LabelStyle.AntiAliasText = true;
+                text.LabelStyle.SubpixelText = true;
+
+                plottables.Add(text);
+            }
+
+            var points = plot.Add.ScatterPoints(coordinates, colour);
+            points.MarkerShape = MarkerShape.FilledCircle; // TODO Point size and shape should be configurable
+            points.MarkerSize = 3;
+            
+            plottables.Add(points);
+        }
 
         /// <summary>
         /// Updates the elements that compose the overlay.
         /// </summary>
-        protected abstract void UpdateElements();
+        private void UpdateElements()
+        {
+            foreach (var plottable in plottables)
+            {
+                if (plottable is Text text)
+                {
+                    text.LabelFontName = Font.FontFamily.Name;
+                    text.LabelFontSize = Font.Size;
+                    text.LabelFontColor = Colour;
+                    text.IsVisible = Visible;
+                }
+                else if (plottable is Scatter points)
+                {
+                    //points.MarkerShape = MarkerShape.FilledCircle; // TODO Point size and shape 
+                    //points.MarkerSize = 3;
+
+                    points.IsVisible = Visible;
+                    points.Color = Colour;
+                }
+            }
+        }
     }
 }

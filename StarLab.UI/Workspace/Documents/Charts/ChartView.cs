@@ -1,9 +1,7 @@
 ﻿using log4net;
 using ScottPlot;
 using ScottPlot.Plottables;
-using StarLab.Application.Workspace.Documents.Charts.Overlays;
 using StarLab.Presentation;
-using StarLab.Presentation.Configuration;
 using StarLab.Presentation.Workspace.Documents.Charts;
 using StarLab.Presentation.Workspace.Documents.Charts.Overlays;
 using StarLab.Shared;
@@ -28,22 +26,15 @@ namespace StarLab.UI.Workspace.Documents.Charts
 
         private IChartViewPresenter? presenter; // The presenter that controls the view.
 
-        private readonly OverlayFactory factory; // A factory for creating overlays.
-
         private Scatter? points; // The scatter plot used to generate the colour magnitude diagram.
 
         /// <summary>
         /// Initialises a new instance of the <see cref="ChartView"> class.
         /// </summary>
-        /// <param name="configuration">Provides the type configuration required by the <see cref="OverlayFactory"/>.</param>
-        public ChartView(IFactoryConfiguration configuration)
+        public ChartView()
             : base(ViewIDs.Chart, SplitViewPanels.Panel2)
         {
             InitializeComponent();
-
-            ArgumentNullException.ThrowIfNull(configuration, nameof(configuration));
-
-            factory = new OverlayFactory(chart.Plot, configuration);
 
             Name = ViewNames.Chart;
 
@@ -56,22 +47,12 @@ namespace StarLab.UI.Workspace.Documents.Charts
         }
 
         /// <summary>
-        /// Adds the specified point overlay to the chart.
+        /// Adds the specified overlay to the chart.
         /// </summary>
-        /// <param name="name">The overlay name.</param>
-        /// <param name="x">The x coordinate.</param>
-        /// <param name="y">The y coordinate.</param>
-        /// <param name="text">The label text.</param>
-        public void AddOverlay(string name, double x, double y, string text)
+        /// <param name="config">The overlay configuration.</param>
+        public void AddOverlay(IOverlay config)
         {
-            if (!overlays.TryGetValue(name, out Overlay? overlay))
-            {
-                overlays.Add(name, factory.CreatePointOverlay(name, x, y, text));
-            }
-            else
-            {
-                overlay.Enabled = true;
-            }
+            overlays.TryAdd(config.Name, new Overlay(chart.Plot, config));
         }
 
         /// <summary>
@@ -120,11 +101,10 @@ namespace StarLab.UI.Workspace.Documents.Charts
             points = chart.Plot.Add.ScatterPoints(data.GetSeries(config.X1.Data), data.GetSeries(config.Y1.Data));
 
             ConfigurePoints(config.PlotArea.Points);
-            ConfigureOverlays(config);
 
             foreach (var overlay in overlays.Values)
             {
-                overlay.Render();
+                overlay.Refresh();
             }
 
             chart.Refresh();
@@ -138,21 +118,22 @@ namespace StarLab.UI.Workspace.Documents.Charts
         {
             if (overlays.TryGetValue(name, out Overlay? overlay))
             {
-                overlay.Enabled = false;
+                overlays.Remove(name);
+                overlay.Dispose();
             }
         }
 
         /// <summary>
         /// Updates the chart following a change to the chart configuration.
         /// </summary>
-        /// <param name="config">The chart configuration.</param>
+        /// <param name="config">The new chart configuration.</param>
         public void UpdateChart(IChart config)
         {
             ConfigureChart(config);
 
             foreach (var overlay in overlays.Values)
             {
-                overlay.Render();
+                overlay.Refresh();
             }
 
             chart.Refresh();
@@ -205,7 +186,9 @@ namespace StarLab.UI.Workspace.Documents.Charts
 
             ConfigureAxes(plot, config);
 
-            ConfigurePlotArea(plot, config);
+            ConfigurePlotArea(plot, config.PlotArea);
+
+            ConfigureOverlays(config.Overlays);
         }
 
         /// <summary>
@@ -245,10 +228,10 @@ namespace StarLab.UI.Workspace.Documents.Charts
         /// <summary>
         /// Configures the overlays.
         /// </summary>
-        /// <param name="config">The chart configuration.</param>
-        private void ConfigureOverlays(IChart config)
+        /// <param name="overlays">An <see cref="IEnumerable{IOverlay}"/> containing the overlay configurations.</param>
+        private void ConfigureOverlays(IEnumerable<IOverlay> overlays)
         {
-            foreach (var overlay in config.Overlays)
+            foreach (var overlay in overlays)
             {
                 ConfigureOverlay(overlay);
             }
@@ -258,19 +241,19 @@ namespace StarLab.UI.Workspace.Documents.Charts
         /// Configures the plot area.
         /// </summary>
         /// <param name="chart">The plot being configured.</param>
-        /// <param name="config">The chart configuration.</param>
-        private void ConfigurePlotArea(Plot chart, IChart config)
+        /// <param name="config">The plot area configuration.</param>
+        private void ConfigurePlotArea(Plot chart, IPlotArea config)
         {
-            chart.DataBackground.Color = GetColour(config.PlotArea.BackColour);
+            chart.DataBackground.Color = GetColour(config.BackColour);
 
             chart.Layout.Fixed(new PixelPadding(50, 50, 50, 50));
 
-            var majorGridLines = config.PlotArea.Grid.MajorGridLines;
-            var minorGridLines = config.PlotArea.Grid.MinorGridLines;
+            var majorGridLines = config.Grid.MajorGridLines;
+            var minorGridLines = config.Grid.MinorGridLines;
 
             var grid = chart.Grid;
 
-            if (config.PlotArea.Grid.Visible || majorGridLines.Visible || minorGridLines.Visible)
+            if (config.Grid.Visible || majorGridLines.Visible || minorGridLines.Visible)
             {
                 chart.ShowGrid();
 
@@ -285,8 +268,7 @@ namespace StarLab.UI.Workspace.Documents.Charts
                 chart.HideGrid();
             }
 
-            ConfigurePoints(config.PlotArea.Points);
-            ConfigureOverlays(config);
+            ConfigurePoints(config.Points);
         }
 
         /// <summary>
