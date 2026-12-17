@@ -5,21 +5,30 @@
     /// </summary>
     public class ScaleDTO
     {
+        public ScaleDTO()
+        {
+            MajorTickMarks = new TickMarksDTO();
+            MinorTickMarks = new TickMarksDTO();
+            TickLabels = new TickLabelsDTO();
+
+            Colour = string.Empty;
+        }
+
         public bool Autoscale;
 
-        public string Colour = string.Empty;
+        public string Colour;
 
-        public TickMarksDTO MajorTickMarks = new TickMarksDTO();
+        public TickMarksDTO MajorTickMarks;
 
         public double Maximum;
 
         public double Minimum;
 
-        public TickMarksDTO MinorTickMarks = new TickMarksDTO();
+        public TickMarksDTO MinorTickMarks;
 
         public bool Reversed;
 
-        public TickLabelsDTO TickLabels = new TickLabelsDTO();
+        public TickLabelsDTO TickLabels;
 
         public bool Visible;
     }

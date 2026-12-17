@@ -22,7 +22,7 @@ namespace StarLab.Application.Workspace.Documents.Charts
         public void Execute(ChartDTO dto)
         {
             ArgumentNullException.ThrowIfNull(dto, nameof(dto));
-
+           
             OutputPort.ApplyChanges(dto);
         }
     }
