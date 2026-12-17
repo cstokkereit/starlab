@@ -159,7 +159,7 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
                     ys[n] = stars[n].AbsoluteMagnitude;
                 }
 
-                data.AddSeries("ColourIndex(B-V)", xs); // TODO - This logic should be moved to the backend?
+                data.AddSeries("ColourIndex(B-V)", xs);
                 data.AddSeries("AbsoluteMagnitude", ys);
 
                 View.PlotChart(chart, data);
@@ -216,6 +216,22 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
                 View.Detach();
             }
         }
+
+        //private void AddCustomTickLabels(IChart chart)
+        //{
+        //    var limits = View.GetAxisLimits();
+
+        //    switch (chart.X1.Data)
+        //    {
+        //        case "Spectral Class":
+        //            if (chart.X1.Visible && chart.X1.Scale is Scale scale)
+        //            {
+        //                scale.SetCustomTickLabels(ColourMagnitudeChartTickLabelGenerator.CreateTickLabels(chart.X1, limits.HorizontalSpan));
+        //            }
+        //            break;
+
+        //    }
+        //}
 
         /// <summary>
         /// Plots the chart.

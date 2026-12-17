@@ -1,6 +1,7 @@
 ﻿using ScottPlot;
 using ScottPlot.Plottables;
 using StarLab.Presentation.Workspace.Documents.Charts.Overlays;
+using StarLab.Serialisation.Workspace.Documents.Charts;
 
 namespace StarLab.UI.Workspace.Documents.Charts.Overlays
 {

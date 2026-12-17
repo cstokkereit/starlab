@@ -11,6 +11,11 @@
         bool Autoscale { get; }
 
         /// <summary>
+        /// Gets the custom tick labels.
+        /// </summary>
+        IEnumerable<ITickLabel> CustomTickLabels { get; }
+
+        /// <summary>
         /// Gets the major tick marks.
         /// </summary>
         ITickMarks MajorTickMarks { get; }
@@ -39,5 +44,10 @@
         /// Gets the tick labels.
         /// </summary>
         ITickLabels TickLabels { get; }
+
+        /// <summary>
+        /// Returns <c>true</c> if the scale is using custom tick labels; <c>false</c> otherwise.
+        /// </summary>
+        bool UseCustomTickLabels { get; }
     }
 }

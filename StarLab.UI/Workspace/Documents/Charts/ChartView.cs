@@ -1,5 +1,7 @@
 ﻿using log4net;
 using ScottPlot;
+using ScottPlot.Colormaps;
+using ScottPlot.PlotStyles;
 using ScottPlot.Plottables;
 using StarLab.Presentation;
 using StarLab.Presentation.Workspace.Documents.Charts;
@@ -88,7 +90,7 @@ namespace StarLab.UI.Workspace.Documents.Charts
         /// </summary>
         public override void Initialise()
         {
-            selector.FillStyle.Color = Colors.Red.WithAlpha(.2);
+            selector.FillStyle.Color = Colors.Red.WithAlpha(0.2);
         }
 
         /// <summary>
@@ -123,18 +125,46 @@ namespace StarLab.UI.Workspace.Documents.Charts
             }
         }
 
+
+        private AxisLimits GetAxisLimits(IChart config)
+        {
+            var limits = chart.Plot.Axes.GetLimits();
+
+            if (!limits.HasArea)
+            {
+                limits = new AxisLimits(config.X1.Scale.Minimum, config.X1.Scale.Maximum, config.Y1.Scale.Minimum, config.Y1.Scale.Maximum);
+            }
+
+            if (config.X1.Scale.Reversed != limits.HorizontalRange.IsInverted)
+            {
+                limits = new AxisLimits(limits.Right, limits.Left, limits.Bottom, limits.Top);
+            }
+
+            if (config.Y1.Scale.Reversed != limits.VerticalRange.IsInverted)
+            {
+                limits = new AxisLimits(limits.Left, limits.Right, limits.Top, limits.Bottom);
+            }
+
+            return limits;
+        }
+
+
         /// <summary>
         /// Updates the chart following a change to the chart configuration.
         /// </summary>
         /// <param name="config">The new chart configuration.</param>
         public void UpdateChart(IChart config)
         {
+            var limits = GetAxisLimits(config);
+
             ConfigureChart(config);
 
             foreach (var overlay in overlays.Values)
             {
                 overlay.Refresh();
             }
+
+            chart.Plot.Axes.SetLimits(limits);
 
             chart.Refresh();
         }
@@ -168,7 +198,7 @@ namespace StarLab.UI.Workspace.Documents.Charts
 
             ConfigureLabel(axis.Label, config.Label);
             ConfigureScale(axis, config.Scale);
-
+            
             axis.IsVisible = config.Visible;
         }
 
@@ -298,6 +328,11 @@ namespace StarLab.UI.Workspace.Documents.Charts
             ConfigureTickMarks(axis.MinorTickStyle, config.MinorTickMarks);
             ConfigureTickLabels(axis.TickLabelStyle, config.TickLabels);
 
+            if (config.UseCustomTickLabels)
+            {
+                SetCustomTickLabels(config);
+            }
+
             if (config.Reversed)
             {
                 axis.Max = config.Minimum;
@@ -365,69 +400,53 @@ namespace StarLab.UI.Workspace.Documents.Charts
 
 
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="config"></param>
+        private void SetCustomTickLabels(IScale config)
+        {
+            var positions = new List<double>();
+            var labels = new List<string>();
+
+            foreach (var label in config.CustomTickLabels)
+            {
+                positions.Add(label.Position);
+                labels.Add(label.Text);
+            }
+
+            // Need to be generated in the back end and passed in on the dto - will work for temp, spectral class and probably luminosity
+
+            // Need to modify the chart config UI to set secondary axis limits based on primary axiks limits and prevent the user from changing them
+
+            // Need to set the default scale limits and map primary axis values to secondary axis (temp <-> spectral class <-> colour index) and (absolute magnitude <-> relative luminosity (L/Lo) <-> luminosity (W))
+            // Need data that works with the different primary scales
+
+            //double[] tickPositions = { 2, 10, 20, 30, 40, 50, 60 };
+            //string[] tickLables = { "02", "B0", "A0", "F0", "G0", "K0", "M0" };
+
+            // Need to extend the above to the B1, B2, B3 etc intervals - major tick marks at B0 and B5 or just B0 etc
+
+            // Need to represent scientific notation e.g. 3 X 10^2 but with a superscript ideally
+
+            // Need to fix issue with title vs secondary X axis
+
+            chart.Plot.Axes.Bottom.SetTicks(positions.ToArray(), labels.ToArray());
+        }
+
+
+
+
+
+
+
+
+
+
+
+
 
         // This is all temporary
-
-        // Split data into vertical series and colour according to spectral class
-
-
-
-        //double[] tickPositions = new double[70];
-        //string[] tickLabels = new string[70]; // = { "O", "B", "A", "F", "G", "K", "M" };
-
-        //string c = "O";
-        //int s = 2;
-
-        //for (int n = 2; n < 70; n++)
-        //{
-        //    if (s > 9)
-        //    {
-        //        s = 0;
-        //    }
-
-        //    if (n > 9)
-        //    {
-        //        c = "B";
-        //    }
-        //    if (n > 19)
-        //    {
-        //        c = "A";
-        //    }
-        //    if (n > 29)
-        //    {
-        //        c = "F";
-        //    }
-        //    if (n > 39)
-        //    {
-        //        c = "G";
-        //    }
-        //    if (n > 49)
-        //    {
-        //        c = "K";
-        //    }
-        //    if (n > 59)
-        //    {
-        //        c = "M";
-        //    }
-
-        //    tickPositions[n] = n;
-        //    tickLabels[n] = c + s.ToString();
-        //    s++;
-        //}
-
-        //ScottPlot.TickGenerators.NumericAutomatic tickGenX = new();
-        //tickGenX.TargetTickCount = 10;
-        //formsPlot.Plot.Axes.Bottom.TickGenerator = tickGenX;
-
-        //ScottPlot.TickGenerators.NumericAutomatic tickGenX = new();
-        //tickGenX.MinimumTickSpacing = 5;
-        //formsPlot.Plot.Axes.Bottom.TickGenerator = tickGenX;
-
-
-        //formsPlot.Plot.Axes.Bottom.SetTicks(tickPositions, tickLabels);
-
-       
-
 
 
 

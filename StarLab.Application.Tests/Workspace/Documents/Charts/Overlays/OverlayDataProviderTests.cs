@@ -17,7 +17,7 @@
         }
 
         /// <summary>
-        /// Test that the <see cref="OverlayDataProvider.GetNamedStarsOverlayData()"/> method works correctly.
+        /// Test that the <see cref="OverlayDataProvider.GetOverlayData(string)"/> method works correctly for the named stars overlay.
         /// </summary>
         [Test]
         public void TestGetNamedStarsOverlayData()
@@ -62,20 +62,7 @@
         }
 
         /// <summary>
-        /// Test that the <see cref="OverlayDataProvider.GetMagnitudeClassesOverlayData()"/> method works correctly.
-        /// </summary>
-        [Test]
-        public void TestGetMagnitudeClassesOverlayData()
-        {
-            //var provider = new OverlayDataProvider();
-
-            //var data = provider.GetMagnitudeClassesOverlayData();
-
-            //Assert.That(data, Is.Not.Null);
-        }
-
-        /// <summary>
-        /// 
+        /// Test that the <see cref="OverlayDataProvider.GetOverlayData(string)"/> method works correctly for the sun overlay.
         /// </summary>
         [Test]
         public void TestGetSunOverlayData()

@@ -10,6 +10,8 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         private const int DEFAULT_LENGTH_MAJOR = 4;
         private const int DEFAULT_LENGTH_MINOR = 2;
 
+        private readonly List<ITickLabel> labels = new List<ITickLabel>(); //
+
         /// <summary>
         /// Initialises a new instance of the <see cref="Scale"> class.
         /// </summary>
@@ -51,6 +53,11 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         public bool Autoscale { get; }
 
         /// <summary>
+        /// Gets the custom tick labels.
+        /// </summary>
+        public IEnumerable<ITickLabel> CustomTickLabels => labels;
+
+        /// <summary>
         /// Gets the major tick marks.
         /// </summary>
         public ITickMarks MajorTickMarks { get; }
@@ -79,5 +86,21 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         /// Gets the tick labels.
         /// </summary>
         public ITickLabels TickLabels { get; }
+
+        /// <summary>
+        /// Returns <c>true</c> if the scale is using custom tick labels; <c>false</c> otherwise.
+        /// </summary>
+        public bool UseCustomTickLabels => labels.Count > 0;
+
+        /// <summary>
+        /// Sets the custom tick labels.
+        /// </summary>
+        /// <param name="labels">An <see cref="IEnumerable{ITickLabel}"/> containing the custom tick labels.</param>
+        public void SetCustomTickLabels(IEnumerable<ITickLabel> labels)
+        {
+            this.labels.Clear();
+
+            this.labels.AddRange(labels);
+        }
     }
 }

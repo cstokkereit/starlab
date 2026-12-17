@@ -320,6 +320,7 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
             var parameters = new List<IDisplayField>()
             {
                 new DisplayField(StellarParameters.EffectiveTemperature, StringResources.EffectiveTemperature),
+                new DisplayField(StellarParameters.ColourIndex("U", "B"), string.Format(StringResources.ColourIndex, "U", "B")),
                 new DisplayField(StellarParameters.ColourIndex("B", "V"), string.Format(StringResources.ColourIndex, "B", "V")),
                 new DisplayField(StellarParameters.SpectralClass, StringResources.SpectralClass)
             };

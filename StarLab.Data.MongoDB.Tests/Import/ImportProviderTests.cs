@@ -33,8 +33,8 @@ namespace StarLab.Data.MongoDB.Import
                 .AddField(8, "RightAscension", DataTypes.Decimal)
                 .AddField(9, "Declination", DataTypes.Decimal)
                 .AddField(11, "Parallax", DataTypes.Decimal)
-                .AddField(37, "B-V", DataTypes.Decimal)
-                .AddField(40, "V-I", DataTypes.Decimal)
+                .AddField(37, "ColourIndex(B-V)", DataTypes.Decimal)
+                .AddField(40, "ColourIndex(V-I)", DataTypes.Decimal)
                 .AddField(76, "SpectralType", DataTypes.Text)
                 .AddCompoundField("HIP", "{0}-{1}", [0, 1])
                 .Build();
