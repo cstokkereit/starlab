@@ -96,6 +96,26 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
         }
 
         /// <summary>
+        /// Test that the <see cref="ColourMagnitudeChartViewPresenter.ApplyChanges(ChartDTO)"/> method works correctly.
+        /// </summary>
+        [Test]
+        public void TestApplyChanges()
+        {
+            var chart = Substitute.For<IChart>();
+            chart.Title.Text.Returns("Chart-1");
+
+            var presenter = CreatePresenter(view, document);
+
+            presenter.UpdateChart(chart);
+
+            view.ClearReceivedCalls();
+
+            presenter.ApplyChanges(new ChartDtoBuilder().AddTitle("Chart-1.1").CreateChart());
+
+            view.Received(1).UpdateChart(Arg.Is<IChart>(c => c.Title.Text == "Chart-1.1"));
+        }
+
+        /// <summary>
         /// Test that the <see cref="ColourMagnitudeChartViewPresenter.ID"/> property returns the correct value.
         /// </summary>
         [Test]
@@ -164,26 +184,6 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
             presenter.RevertChanges();
 
             view.Received(1).UpdateChart(chart);
-        }
-
-        /// <summary>
-        /// Test that the <see cref="ColourMagnitudeChartViewPresenter.ApplyChanges(ChartDTO)"/> method works correctly.
-        /// </summary>
-        [Test]
-        public void TestUpdatePreviewWithChartDto()
-        {
-            var chart = Substitute.For<IChart>();
-            chart.Title.Text.Returns("Chart-1");
-
-            var presenter = CreatePresenter(view, document);
-
-            presenter.UpdateChart(chart);
-
-            view.ClearReceivedCalls();
-
-            presenter.ApplyChanges(new ChartDtoBuilder().AddTitle("Chart-1.1").CreateChart());
-
-            view.Received(1).UpdateChart(Arg.Is<IChart>(c => c.Title.Text == "Chart-1.1"));
         }
     }
 }

@@ -1,9 +1,8 @@
 ﻿using log4net;
 using ScottPlot;
-using ScottPlot.Colormaps;
-using ScottPlot.PlotStyles;
 using ScottPlot.Plottables;
 using StarLab.Presentation;
+using StarLab.Presentation.Workspace.Documents;
 using StarLab.Presentation.Workspace.Documents.Charts;
 using StarLab.Presentation.Workspace.Documents.Charts.Overlays;
 using StarLab.Shared;
@@ -22,6 +21,8 @@ namespace StarLab.UI.Workspace.Documents.Charts
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(ChartView)); // The logger that will be used for writing log messages.
 
+        private const int TITLE_PADDING = 7;
+
         private readonly Dictionary<string, Overlay> overlays = new Dictionary<string, Overlay>(); // A dictionary containing the chart overlays indexed by name.
 
         private readonly ScottPlot.Plottables.Rectangle selector; //
@@ -29,6 +30,8 @@ namespace StarLab.UI.Workspace.Documents.Charts
         private IChartViewPresenter? presenter; // The presenter that controls the view.
 
         private Scatter? points; // The scatter plot used to generate the colour magnitude diagram.
+
+        private IChart? config; // The current chart configuration.
 
         /// <summary>
         /// Initialises a new instance of the <see cref="ChartView"> class.
@@ -125,30 +128,6 @@ namespace StarLab.UI.Workspace.Documents.Charts
             }
         }
 
-
-        private AxisLimits GetAxisLimits(IChart config)
-        {
-            var limits = chart.Plot.Axes.GetLimits();
-
-            if (!limits.HasArea)
-            {
-                limits = new AxisLimits(config.X1.Scale.Minimum, config.X1.Scale.Maximum, config.Y1.Scale.Minimum, config.Y1.Scale.Maximum);
-            }
-
-            if (config.X1.Scale.Reversed != limits.HorizontalRange.IsInverted)
-            {
-                limits = new AxisLimits(limits.Right, limits.Left, limits.Bottom, limits.Top);
-            }
-
-            if (config.Y1.Scale.Reversed != limits.VerticalRange.IsInverted)
-            {
-                limits = new AxisLimits(limits.Left, limits.Right, limits.Top, limits.Bottom);
-            }
-
-            return limits;
-        }
-
-
         /// <summary>
         /// Updates the chart following a change to the chart configuration.
         /// </summary>
@@ -196,7 +175,15 @@ namespace StarLab.UI.Workspace.Documents.Charts
         {
             axis.FrameLineStyle.Color = GetColour(config.Colour);
 
-            ConfigureLabel(axis.Label, config.Label);
+            if (axis == chart.Plot.Axes.Top)
+            {
+                ConfigureLabel(chart.Plot.Axes.Title.Label, config.Label);
+            }
+            else
+            {
+                ConfigureLabel(axis.Label, config.Label);
+            }
+            
             ConfigureScale(axis, config.Scale);
             
             axis.IsVisible = config.Visible;
@@ -212,13 +199,15 @@ namespace StarLab.UI.Workspace.Documents.Charts
 
             plot.FigureBackground.Color = GetColour(config.BackColour);
 
-            ConfigureLabel(plot.Axes.Title.Label, config.Title);
+            ConfigureTitle(config);
 
             ConfigureAxes(plot, config);
 
             ConfigurePlotArea(plot, config.PlotArea);
 
             ConfigureOverlays(config.Overlays);
+
+            this.config = config;
         }
 
         /// <summary>
@@ -378,7 +367,92 @@ namespace StarLab.UI.Workspace.Documents.Charts
         }
 
         /// <summary>
-        /// Gets the specifed colour.
+        /// Creates a system font from the configuration provided.
+        /// </summary>
+        /// <param name="font">An <see cref="IFont"/> that specifies the font family, size and style.</param>
+        /// <returns>The required system font.</returns>
+        private Font GetFont(IFont font)
+        {
+            var style = System.Drawing.FontStyle.Regular;
+
+            if (font.Bold) style |= System.Drawing.FontStyle.Bold;
+            if (font.Italic) style |= System.Drawing.FontStyle.Italic;
+            if (font.Underline) style |= System.Drawing.FontStyle.Underline;
+
+            return new Font(font.Family, font.Size, style);
+        }
+
+        /// <summary>
+        /// Gets the rendered height of a label.
+        /// </summary>
+        /// <param name="label">The label whose text height to measure.</param>
+        /// <param name="font">The font used to measure the label text.</param>
+        /// <returns>The measured height of the label text in pixels.</returns>
+        private int GetLabelHeight(ILabel label, Font font)
+        {
+            Graphics graphics = CreateGraphics();
+            var size = graphics.MeasureString(label.Text, font);
+            return (int)size.Height;
+        }
+
+        /// <summary>
+        /// Configures the chart title.
+        /// </summary>
+        /// <param name="config">The chart configuration.</param>
+        private void ConfigureTitle(IChart config)
+        {
+            labelTitle.BackColor = GetSystemColour(config.BackColour);
+            labelTitle.ForeColor = GetSystemColour(config.Title.Colour);
+
+            if (config.Title.Visible)
+            {
+                var font = GetFont(config.Title.Font);
+
+                var height = GetLabelHeight(config.Title, font);
+
+                labelTitle.Font = font;
+                labelTitle.Text = config.Title.Text;
+                labelTitle.Height = height + TITLE_PADDING;
+            }
+            else
+            {
+                labelTitle.Text = string.Empty;
+                labelTitle.Height = TITLE_PADDING;
+            }
+
+            chart.Height = Height - labelTitle.Height;
+            chart.Top = labelTitle.Height;
+        }
+
+        /// <summary>
+        /// Gets the current axis limits corrected for any conflicts with the chart configuration.
+        /// </summary>
+        /// <param name="config">The chart configuration.</param>
+        /// <returns>An <see cref="AxisLimits"/> with the corrected axis limits.</returns>
+        private AxisLimits GetAxisLimits(IChart config)
+        {
+            var limits = chart.Plot.Axes.GetLimits();
+
+            if (UseLimitsFromConfig(config, limits))
+            {
+                limits = new AxisLimits(config.X1.Scale.Minimum, config.X1.Scale.Maximum, config.Y1.Scale.Minimum, config.Y1.Scale.Maximum);
+            }
+
+            if (config.X1.Scale.Reversed != limits.HorizontalRange.IsInverted)
+            {
+                limits = new AxisLimits(limits.Right, limits.Left, limits.Bottom, limits.Top);
+            }
+
+            if (config.Y1.Scale.Reversed != limits.VerticalRange.IsInverted)
+            {
+                limits = new AxisLimits(limits.Left, limits.Right, limits.Top, limits.Bottom);
+            }
+
+            return limits;
+        }
+
+        /// <summary>
+        /// Gets the specifed <see cref="ScottPlot.Color"/>.
         /// </summary>
         /// <param name="colour">The name of the colour or its RGB value.</param>
         /// <returns>The <see cref="ScottPlot.Color"/> specified by the name or RGB value provided.</returns>
@@ -396,9 +470,24 @@ namespace StarLab.UI.Workspace.Documents.Charts
             return ScottPlot.Color.FromColor(System.Drawing.Color.FromName(colour));
         }
 
+        /// <summary>
+        /// Gets the specifed <see cref="System.Drawing.Color"/>.
+        /// </summary>
+        /// <param name="colour">The name of the colour or its RGB value.</param>
+        /// <returns>The <see cref="System.Drawing.Color"/> specified by the name or RGB value provided.</returns>
+        private static System.Drawing.Color GetSystemColour(string colour)
+        {
+            colour = colour.StartsWith('#') ? colour.Substring(1) : colour;
 
+            var argb = 0;
 
+            if (int.TryParse(colour, out argb))
+            {
+                return System.Drawing.Color.FromArgb(argb);
+            }
 
+            return System.Drawing.Color.FromName(colour);
+        }
 
         /// <summary>
         /// 
@@ -434,12 +523,25 @@ namespace StarLab.UI.Workspace.Documents.Charts
             chart.Plot.Axes.Bottom.SetTicks(positions.ToArray(), labels.ToArray());
         }
 
+        /// <summary>
+        /// Determines whether or not to use the axis limits from the configuration provided.
+        /// </summary>
+        /// <param name="config">The chart configuration.</param>
+        /// <param name="limits">The current axis limits.</param>
+        /// <returns><c>true</c> to use the limits from the chart configuration provided;<c>false</c> otherwise.</returns>
+        private bool UseLimitsFromConfig(IChart config, AxisLimits limits)
+        {
+            if (this.config != null)
+            {
+                return config.X1.Scale.Minimum != this.config.X1.Scale.Minimum ||
+                       config.X1.Scale.Maximum != this.config.X1.Scale.Maximum ||
+                       config.Y1.Scale.Minimum != this.config.Y1.Scale.Minimum ||
+                       config.Y1.Scale.Maximum != this.config.Y1.Scale.Maximum ||
+                       !limits.HasArea;
+            }
 
-
-
-
-
-
+            return !limits.HasArea;
+        }
 
 
 
@@ -447,15 +549,6 @@ namespace StarLab.UI.Workspace.Documents.Charts
 
 
         // This is all temporary
-
-
-
-
-
-
-
-
-
 
         Coordinates MouseDownCoordinates;
         Coordinates MouseNowCoordinates;

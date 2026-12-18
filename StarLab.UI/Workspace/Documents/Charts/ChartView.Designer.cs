@@ -29,20 +29,32 @@
         private void InitializeComponent()
         {
             chart = new ScottPlot.WinForms.FormsPlot();
+            labelTitle = new Label();
             SuspendLayout();
             // 
-            // formsPlot
+            // chart
             // 
-            chart.Dock = DockStyle.Fill;
-            chart.Location = new Point(0, 0);
-            chart.Name = "formsPlot";
-            chart.Size = new Size(625, 570);
+            chart.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            chart.Location = new Point(0, 17);
+            chart.Name = "chart";
+            chart.Size = new Size(625, 553);
             chart.TabIndex = 0;
+            // 
+            // labelTitle
+            // 
+            labelTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            labelTitle.Location = new Point(0, 0);
+            labelTitle.Name = "labelTitle";
+            labelTitle.Size = new Size(625, 15);
+            labelTitle.TabIndex = 1;
+            labelTitle.Text = "Chart Title";
+            labelTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // ChartView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(labelTitle);
             Controls.Add(chart);
             Name = "ChartView";
             Size = new Size(625, 570);
@@ -52,5 +64,6 @@
         #endregion
 
         private ScottPlot.WinForms.FormsPlot chart;
+        private Label labelTitle;
     }
 }

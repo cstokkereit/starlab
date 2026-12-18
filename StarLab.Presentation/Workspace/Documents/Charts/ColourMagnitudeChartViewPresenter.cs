@@ -69,7 +69,6 @@ namespace StarLab.Presentation.Workspace.Documents.Charts
             // Select data for each axis (B-V, U-I, Spectral Class, Teff, Luminosity) - enforce that this is a temp/luminosity not a 2 colour diagram
             // Table of data (B-V, U-I, Spectral Class, Teff, Luminosity) available to the chart - should not add other fields. So may include parallax/distance apparent magnitude.
             // Filter for data used to make the table and variable types.
-            // Keep track of scale limits so that they can be restored after adding an overlay
         }
 
         /// <summary>

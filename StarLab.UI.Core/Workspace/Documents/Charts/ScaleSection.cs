@@ -53,13 +53,30 @@
         {
             var settings = chart.GetScaleSettings(key);
 
-            if (double.TryParse(textMinimum.Text, out double minimum)) settings.Minimum = minimum;
-            if (double.TryParse(textMaximum.Text, out double maximum)) settings.Maximum = maximum;
+            double.TryParse(textMinimum.Text, out double minimum);
+            double.TryParse(textMaximum.Text, out double maximum); 
 
-            settings.Autoscale = checkAutoScale.Checked;
-            settings.Reversed = checkReversed.Checked;
+            if (minimum < maximum)
+            {
+                if (sender is TextBox textBox)
+                {
+                    textBox.ForeColor = Color.Black;
+                }
 
-            SectionChanged?.Invoke(this, new EventArgs());
+                settings.Autoscale = checkAutoScale.Checked;
+                settings.Reversed = checkReversed.Checked;
+                settings.Minimum = minimum;
+                settings.Maximum = maximum;
+
+                SectionChanged?.Invoke(this, new EventArgs());
+            }
+            else
+            {
+                if (sender is TextBox textBox)
+                {
+                    textBox.ForeColor = Color.Red;
+                }
+            }
         }
     }
 }
